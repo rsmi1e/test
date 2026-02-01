@@ -78,9 +78,9 @@ Run daily processing via `/process` command or automatically at 21:00.
 
 ### Process Flow:
 1. Read goals/ → understand priorities
-2. Check Todoist → know workload
+2. Check vault/tasks.md → know workload
 3. Read daily/ → classify entries
-4. Create tasks → aligned with goals
+4. Create tasks in vault/tasks.md → aligned with goals
 5. Save thoughts → build [[links]]
 6. Generate HTML report → send to Telegram
 
@@ -89,7 +89,6 @@ Run daily processing via `/process` command or automatically at 21:00.
 | Skill | Purpose |
 |-------|---------|
 | `dbrain-processor` | Main daily processing |
-| `todoist-ai` | Task management via MCP |
 | `graph-builder` | Vault link analysis and building |
 
 ## Available Agents
@@ -109,32 +108,13 @@ See `.claude/rules/` for format requirements:
 - `goals-format.md` — goals format
 - `telegram-report.md` — HTML report format
 
-## MCP Servers
+## Task Management
 
-- `todoist` — Task management (add, find, complete tasks)
-- `filesystem` — Vault file access
+Задачи хранятся в `vault/tasks.md` как markdown чекбоксы (совместимо с Obsidian Tasks plugin).
 
-## CRITICAL: Tool Usage Policy
+Формат: `- [ ] Задача 📅 YYYY-MM-DD ⏫/🔼/🔽`
 
-**ТЫ ОБЯЗАН ВЫЗЫВАТЬ MCP TOOLS НАПРЯМУЮ.**
-
-Не существует ситуации, когда MCP tools "недоступны". Если ты получил эту инструкцию — у тебя есть доступ к:
-
-- `mcp__todoist__*` — все Todoist операции
-- File read/write — все файловые операции
-
-ЗАПРЕЩЁННЫЕ ПАТТЕРНЫ (НИКОГДА не делай это):
-- "MCP недоступен в текущем режиме"
-- "Не удалось добавить автоматически"
-- "Добавь вручную: ..."
-- Любые инструкции для ручного выполнения
-
-ПРАВИЛЬНЫЙ ПАТТЕРН:
-1. Вызвать mcp__todoist__add-tasks tool
-2. Получить результат (успех или ошибка)
-3. Включить результат в HTML отчёт
-
-При ошибке — показать ТОЧНУЮ ошибку от tool, не придумывать отговорки.
+Для работы с задачами — читай и пиши в `vault/tasks.md` напрямую.
 
 ## Report Format
 
@@ -173,19 +153,10 @@ When invoked via /do, Claude receives arbitrary user requests. Common patterns:
 - "создай задачу из первой записи сегодня"
 - "перенеси всё с сегодня на завтра"
 
-## MCP Tools Available
+## File Access
 
-**Todoist (mcp__todoist__*):**
-- `add-tasks` — создать задачи
-- `find-tasks` — найти задачи по тексту
-- `find-tasks-by-date` — задачи за период
-- `update-tasks` — изменить задачи
-- `complete-tasks` — завершить задачи
-- `user-info` — информация о пользователе
-
-**Filesystem:**
 - Read/write vault files
-- Access daily/, goals/, thoughts/
+- Access daily/, goals/, thoughts/, tasks.md
 
 ## Customization
 

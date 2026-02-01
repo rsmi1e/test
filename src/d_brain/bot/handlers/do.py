@@ -45,6 +45,11 @@ async def handle_do_input(message: Message, bot: Bot, state: FSMContext) -> None
     if message.voice:
         await message.chat.do(action="typing")
         settings = get_settings()
+
+        if not settings.deepgram_api_key:
+            await message.answer("⚠️ Транскрипция недоступна: DEEPGRAM_API_KEY не задан.\nОтправьте текстом.")
+            return
+
         transcriber = DeepgramTranscriber(settings.deepgram_api_key)
 
         try:
@@ -88,7 +93,7 @@ async def process_request(message: Message, prompt: str) -> None:
     status_msg = await message.answer("⏳ Выполняю...")
 
     settings = get_settings()
-    processor = ClaudeProcessor(settings.vault_path, settings.todoist_api_key)
+    processor = ClaudeProcessor(settings.vault_path)
 
     async def run_with_progress() -> dict:
         task = asyncio.create_task(

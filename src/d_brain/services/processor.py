@@ -1,8 +1,6 @@
 """Claude processing service."""
 
-import json
 import logging
-import os
 import subprocess
 from datetime import date
 from pathlib import Path
@@ -16,10 +14,8 @@ DEFAULT_TIMEOUT = 1200  # 20 minutes
 class ClaudeProcessor:
     """Service for triggering Claude Code processing."""
 
-    def __init__(self, vault_path: Path, todoist_api_key: str = "") -> None:
+    def __init__(self, vault_path: Path) -> None:
         self.vault_path = Path(vault_path)
-        self.todoist_api_key = todoist_api_key
-        self._mcp_config_path = (self.vault_path.parent / "mcp-config.json").resolve()
 
     def _load_skill_content(self) -> str:
         """Load dbrain-processor skill content for inclusion in prompt.
@@ -32,9 +28,9 @@ class ClaudeProcessor:
             return skill_path.read_text()
         return ""
 
-    def _load_todoist_reference(self) -> str:
-        """Load Todoist reference for inclusion in prompt."""
-        ref_path = self.vault_path / ".claude/skills/dbrain-processor/references/todoist.md"
+    def _load_tasks_reference(self) -> str:
+        """Load tasks reference for inclusion in prompt."""
+        ref_path = self.vault_path / ".claude/skills/dbrain-processor/references/tasks.md"
         if ref_path.exists():
             return ref_path.read_text()
         return ""
@@ -126,13 +122,10 @@ week: {year}-W{week:02d}
 {skill_content}
 === END SKILL ===
 
-ПЕРВЫМ ДЕЛОМ: вызови mcp__todoist__user-info чтобы убедиться что MCP работает.
-
-CRITICAL MCP RULE:
-- ТЫ ИМЕЕШЬ ДОСТУП к mcp__todoist__* tools — ВЫЗЫВАЙ ИХ НАПРЯМУЮ
-- НИКОГДА не пиши "MCP недоступен" или "добавь вручную"
-- Для задач: вызови mcp__todoist__add-tasks tool
-- Если tool вернул ошибку — покажи ТОЧНУЮ ошибку в отчёте
+ЗАДАЧИ СОХРАНЯЮТСЯ В OBSIDIAN:
+- Создавай задачи как markdown чекбоксы в vault/tasks.md
+- Формат: - [ ] Задача 📅 YYYY-MM-DD ⏫/🔼/🔽
+- НЕ используй Todoist — задачи живут в vault
 
 CRITICAL OUTPUT FORMAT:
 - Return ONLY raw HTML for Telegram (parse_mode=HTML)
@@ -142,18 +135,11 @@ CRITICAL OUTPUT FORMAT:
 - If entries already processed, return status report in same HTML format"""
 
         try:
-            # Pass TODOIST_API_KEY to Claude subprocess
-            env = os.environ.copy()
-            if self.todoist_api_key:
-                env["TODOIST_API_KEY"] = self.todoist_api_key
-
             result = subprocess.run(
                 [
                     "claude",
                     "--print",
                     "--dangerously-skip-permissions",
-                    "--mcp-config",
-                    str(self._mcp_config_path),
                     "-p",
                     prompt,
                 ],
@@ -162,7 +148,6 @@ CRITICAL OUTPUT FORMAT:
                 text=True,
                 timeout=DEFAULT_TIMEOUT,
                 check=False,
-                env=env,
             )
 
             if result.returncode != 0:
@@ -209,8 +194,8 @@ CRITICAL OUTPUT FORMAT:
         """
         today = date.today()
 
-        # Load todoist reference for task operations
-        todoist_ref = self._load_todoist_reference()
+        # Load tasks reference for task operations
+        tasks_ref = self._load_tasks_reference()
 
         prompt = f"""Ты - персональный ассистент d-brain.
 
@@ -218,16 +203,15 @@ CONTEXT:
 - Текущая дата: {today}
 - Vault path: {self.vault_path}
 
-=== TODOIST REFERENCE ===
-{todoist_ref}
+=== TASKS REFERENCE ===
+{tasks_ref}
 === END REFERENCE ===
 
-ПЕРВЫМ ДЕЛОМ: вызови mcp__todoist__user-info чтобы убедиться что MCP работает.
-
-CRITICAL MCP RULE:
-- ТЫ ИМЕЕШЬ ДОСТУП к mcp__todoist__* tools — ВЫЗЫВАЙ ИХ НАПРЯМУЮ
-- НИКОГДА не пиши "MCP недоступен" или "добавь вручную"
-- Если tool вернул ошибку — покажи ТОЧНУЮ ошибку в отчёте
+ЗАДАЧИ СОХРАНЯЮТСЯ В OBSIDIAN:
+- Задачи записываются в vault/tasks.md как markdown чекбоксы
+- Формат: - [ ] Задача 📅 YYYY-MM-DD ⏫/🔼/🔽
+- Для чтения задач — читай vault/tasks.md
+- Для завершения — меняй [ ] на [x]
 
 USER REQUEST:
 {user_prompt}
@@ -241,21 +225,15 @@ CRITICAL OUTPUT FORMAT:
 
 EXECUTION:
 1. Analyze the request
-2. Call MCP tools directly (mcp__todoist__*, read/write files)
+2. Read/write vault files as needed (tasks.md, daily/, goals/)
 3. Return HTML status report with results"""
 
         try:
-            env = os.environ.copy()
-            if self.todoist_api_key:
-                env["TODOIST_API_KEY"] = self.todoist_api_key
-
             result = subprocess.run(
                 [
                     "claude",
                     "--print",
                     "--dangerously-skip-permissions",
-                    "--mcp-config",
-                    str(self._mcp_config_path),
                     "-p",
                     prompt,
                 ],
@@ -264,7 +242,6 @@ EXECUTION:
                 text=True,
                 timeout=DEFAULT_TIMEOUT,
                 check=False,
-                env=env,
             )
 
             if result.returncode != 0:
@@ -299,16 +276,12 @@ EXECUTION:
 
         prompt = f"""Сегодня {today}. Сгенерируй недельный дайджест.
 
-ПЕРВЫМ ДЕЛОМ: вызови mcp__todoist__user-info чтобы убедиться что MCP работает.
-
-CRITICAL MCP RULE:
-- ТЫ ИМЕЕШЬ ДОСТУП к mcp__todoist__* tools — ВЫЗЫВАЙ ИХ НАПРЯМУЮ
-- НИКОГДА не пиши "MCP недоступен" или "добавь вручную"
-- Для выполненных задач: вызови mcp__todoist__find-completed-tasks tool
-- Если tool вернул ошибку — покажи ТОЧНУЮ ошибку в отчёте
+ЗАДАЧИ В OBSIDIAN:
+- Завершённые задачи: ищи [x] в vault/tasks.md
+- Активные задачи: ищи [ ] в vault/tasks.md
 
 WORKFLOW:
-1. Собери данные за неделю (daily файлы в vault/daily/, completed tasks через MCP)
+1. Собери данные за неделю (daily файлы в vault/daily/, задачи из vault/tasks.md)
 2. Проанализируй прогресс по целям (goals/3-weekly.md)
 3. Определи победы и вызовы
 4. Сгенерируй HTML отчёт
@@ -321,17 +294,11 @@ CRITICAL OUTPUT FORMAT:
 - Be concise - Telegram has 4096 char limit"""
 
         try:
-            env = os.environ.copy()
-            if self.todoist_api_key:
-                env["TODOIST_API_KEY"] = self.todoist_api_key
-
             result = subprocess.run(
                 [
                     "claude",
                     "--print",
                     "--dangerously-skip-permissions",
-                    "--mcp-config",
-                    str(self._mcp_config_path),
                     "-p",
                     prompt,
                 ],
@@ -340,7 +307,6 @@ CRITICAL OUTPUT FORMAT:
                 text=True,
                 timeout=DEFAULT_TIMEOUT,
                 check=False,
-                env=env,
             )
 
             if result.returncode != 0:

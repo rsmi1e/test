@@ -1,11 +1,11 @@
 ---
 name: second-brain-processor
-description: Personal assistant for processing daily voice/text entries from Telegram. Classifies content, creates Todoist tasks aligned with goals, saves thoughts to Obsidian with wiki-links, generates HTML reports. Triggers on /process command or daily 21:00 cron.
+description: Personal assistant for processing daily voice/text entries from Telegram. Classifies content, creates tasks in Obsidian vault, saves thoughts with wiki-links, generates HTML reports. Triggers on /process command or daily 21:00 cron.
 ---
 
 # Second Brain Processor
 
-Process daily entries → tasks (Todoist) + thoughts (Obsidian) + HTML report (Telegram).
+Process daily entries → tasks (Obsidian) + thoughts (Obsidian) + HTML report (Telegram).
 
 ## CRITICAL: Output Format
 
@@ -27,41 +27,39 @@ WRONG:
 CORRECT:
 <b>Title</b>
 
-## MCP Tools Required
+## Task Management — Obsidian Vault
 
-mcp__todoist__add-tasks — Create tasks
-mcp__todoist__find-tasks — Check duplicates
-mcp__todoist__find-tasks-by-date — Check workload
+Задачи хранятся в `vault/tasks.md` как markdown чекбоксы.
 
-## CRITICAL: MCP Tool Usage
+### Создание задачи
+Добавь строку в `vault/tasks.md`:
+```
+- [ ] Название задачи 📅 YYYY-MM-DD ⏫
+```
 
-**НИКАКИХ WORKAROUNDS. НИКАКИХ "добавь вручную". ТОЛЬКО ПРЯМЫЕ ВЫЗОВЫ.**
+### Приоритеты (совместимо с Obsidian Tasks plugin)
+- ⏫ — p1 (критический, дедлайн клиента)
+- 🔼 — p2 (важный, ONE Big Thing)
+- 🔽 — p3 (обычный)
+- без эмодзи — p4 (низкий)
 
-У тебя ЕСТЬ доступ к MCP tools:
-- `mcp__todoist__add-tasks`
-- `mcp__todoist__find-tasks`
-- `mcp__todoist__find-tasks-by-date`
-- `mcp__todoist__complete-tasks`
-- `mcp__todoist__update-tasks`
+### Завершение задачи
+Замени `[ ]` на `[x]`:
+```
+- [x] Название задачи 📅 2026-02-01 ⏫ ✅ 2026-02-01
+```
 
-ЗАПРЕЩЕНО:
-- Писать "MCP недоступен"
-- Предлагать "добавь вручную"
-- Использовать subprocess для вызова CLI
-- Делать HTTP запросы к API напрямую
-- Выводить команды для копирования
+### Проверка дубликатов
+Перед созданием задачи прочитай `vault/tasks.md` и проверь нет ли похожей.
 
-ОБЯЗАТЕЛЬНО:
-- Вызывать `mcp__todoist__add-tasks` tool напрямую
-- Если tool вернул ошибку — включить её в отчёт
-- Если task создан — включить task ID в отчёт
-
-При ошибке MCP tool — показать ТОЧНУЮ ошибку от tool, не придумывать отговорки.
+### Проверка загрузки
+Посчитай количество незавершённых `- [ ]` задач с датами на каждый день недели.
+Если на целевой день 3+ задач — сдвинь на ближайший свободный день.
 
 ## Processing Flow
 
 1. Load context — Read goals/3-weekly.md (ONE Big Thing), goals/2-monthly.md
-2. Check workload — find-tasks-by-date for 7 days
+2. Check workload — count tasks per day in vault/tasks.md
 3. Read daily — daily/YYYY-MM-DD.md
 4. Process entries — Classify → task or thought
 5. Build links — Connect notes with [[wiki-links]]
@@ -76,15 +74,15 @@ Types: [voice], [text], [forward from: Name], [photo]
 
 ## Classification
 
-task → Todoist (see references/todoist.md)
+task → vault/tasks.md (see references/tasks.md)
 idea/reflection/learning → thoughts/ (see references/classification.md)
 
 ## Priority Rules
 
-p1 — Client deadline, urgent
-p2 — Aligns with ONE Big Thing or monthly priority
-p3 — Aligns with yearly goal
-p4 — Operational, no goal alignment
+p1 (⏫) — Client deadline, urgent
+p2 (🔼) — Aligns with ONE Big Thing or monthly priority
+p3 (🔽) — Aligns with yearly goal
+p4 (no emoji) — Operational, no goal alignment
 
 ## Thought Categories
 
@@ -175,7 +173,7 @@ Max length: 4096 characters.
 Read these files as needed:
 - references/about.md — User profile, decision filters
 - references/classification.md — Entry classification rules
-- references/todoist.md — Task creation details
+- references/tasks.md — Task creation details
 - references/goals.md — Goal alignment logic
 - references/links.md — Wiki-links building
 - references/rules.md — Mandatory processing rules

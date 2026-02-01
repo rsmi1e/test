@@ -21,11 +21,10 @@ Analyzes the past week and generates comprehensive digest report.
    daily/YYYY-MM-DD.md (7 files)
    ```
 
-2. **Get completed tasks from Todoist:**
+2. **Get completed tasks from vault:**
    ```
-   mcp__todoist__find-completed-tasks
-     since: {monday}
-     until: {sunday}
+   Read vault/tasks.md
+   Find completed tasks: - [x] ... ✅ {date in this week}
    ```
 
 3. **Get current goals:**

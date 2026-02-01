@@ -27,7 +27,7 @@ Check AFTER each `## HH:MM` header for the marker.
 
 **BEFORE creating any task:**
 
-1. Call `find-tasks` with key words from task
+1. Read `vault/tasks.md` and search for similar tasks
 2. If similar task exists → **DO NOT CREATE**
 3. Mark as: `<!-- ✓ processed: task (duplicate) -->`
 
@@ -35,9 +35,8 @@ Check AFTER each `## HH:MM` header for the marker.
 
 **BEFORE creating tasks:**
 
-1. Call `find-tasks-by-date` with `startDate: "today"`, `daysCount: 7`
-2. Count tasks per day
-3. If target day has 3+ tasks → shift to next day with less load
+1. Read `vault/tasks.md`, count uncompleted `- [ ]` tasks per day
+2. If target day has 3+ tasks → shift to next day with less load
 
 ## Rule 5: Mark After Processing
 
@@ -49,7 +48,7 @@ After EACH processed entry, add marker:
 
 For tasks with details:
 ```markdown
-<!-- ✓ processed: task → Todoist: {name} {priority} {date} -->
+<!-- ✓ processed: task → tasks.md: {name} {priority} {date} -->
 ```
 
 ## Rule 6: Apply Decision Filters
@@ -77,7 +76,7 @@ See [ABOUT.md](ABOUT.md) → Anti-Patterns section.
 ## Checklist Before Completion
 
 - [ ] All new entries processed
-- [ ] No duplicates in Todoist
+- [ ] No duplicates in tasks.md
 - [ ] All tasks have dates and concrete actions
 - [ ] Decision filters applied
 - [ ] Anti-patterns avoided

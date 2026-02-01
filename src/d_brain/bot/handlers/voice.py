@@ -24,6 +24,11 @@ async def handle_voice(message: Message, bot: Bot) -> None:
 
     settings = get_settings()
     storage = VaultStorage(settings.vault_path)
+
+    if not settings.deepgram_api_key:
+        await message.answer("⚠️ Транскрипция недоступна: DEEPGRAM_API_KEY не задан.\nОтправьте текстом.")
+        return
+
     transcriber = DeepgramTranscriber(settings.deepgram_api_key)
 
     try:
