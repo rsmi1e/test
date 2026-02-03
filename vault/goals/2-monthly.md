@@ -4,92 +4,92 @@ period: YYYY-MM
 updated: YYYY-MM-DD
 ---
 
-# Monthly Focus
+# Месячный фокус
 
-## Top 3 Priorities
+## Топ-3 приоритета
 
-### Priority 1: [Your Top Priority]
-<!-- What MUST happen this month? -->
+### Приоритет 1: [Ваш главный приоритет]
+<!-- Что ДОЛЖНО произойти в этом месяце? -->
 
-**Why it matters:** [connection to yearly goal]
+**Почему это важно:** [связь с годовой целью]
 
-**Key Actions:**
-- [ ] Action 1
-- [ ] Action 2
-- [ ] Action 3
+**Ключевые действия:**
+- [ ] Действие 1
+- [ ] Действие 2
+- [ ] Действие 3
 
-**Definition of Done:** [clear outcome]
-
----
-
-### Priority 2: [Second Priority]
-
-**Why it matters:** [connection to yearly goal]
-
-**Key Actions:**
-- [ ] Action 1
-- [ ] Action 2
-- [ ] Action 3
-
-**Definition of Done:** [clear outcome]
+**Определение готовности:** [чёткий результат]
 
 ---
 
-### Priority 3: [Third Priority]
+### Приоритет 2: [Второй приоритет]
 
-**Why it matters:** [connection to yearly goal]
+**Почему это важно:** [связь с годовой целью]
 
-**Key Actions:**
-- [ ] Action 1
-- [ ] Action 2
-- [ ] Action 3
+**Ключевые действия:**
+- [ ] Действие 1
+- [ ] Действие 2
+- [ ] Действие 3
 
-**Definition of Done:** [clear outcome]
+**Определение готовности:** [чёткий результат]
 
 ---
 
-## NOT Doing This Month
+### Приоритет 3: [Третий приоритет]
 
-<!-- What are you consciously saying NO to? -->
+**Почему это важно:** [связь с годовой целью]
+
+**Ключевые действия:**
+- [ ] Действие 1
+- [ ] Действие 2
+- [ ] Действие 3
+
+**Определение готовности:** [чёткий результат]
+
+---
+
+## НЕ делаем в этом месяце
+
+<!-- От чего вы сознательно отказываетесь? -->
 -
 -
 -
 
 ---
 
-## Weekly Check-ins
+## Недельные чек-ины
 
-| Week | Progress | Blockers | Adjustments |
-|------|----------|----------|-------------|
-| W1 | | | |
-| W2 | | | |
-| W3 | | | |
-| W4 | | | |
-
----
-
-## End of Month Review
-
-**What worked:**
--
-
-**What didn't work:**
--
-
-**Key learnings:**
--
-
-**Next month focus:**
--
+| Неделя | Прогресс | Блокеры | Корректировки |
+|--------|----------|---------|---------------|
+| Н1 | | | |
+| Н2 | | | |
+| Н3 | | | |
+| Н4 | | | |
 
 ---
 
-## Links
+## Обзор в конце месяца
 
-- [[0-vision-3y]] - 3-year vision
-- [[1-yearly-2025]] - Annual goals
-- [[3-weekly]] - This week's plan
+**Что сработало:**
+-
+
+**Что не сработало:**
+-
+
+**Ключевые уроки:**
+-
+
+**Фокус следующего месяца:**
+-
 
 ---
 
-*Next Review: End of month*
+## Ссылки
+
+- [[0-vision-3y]] - 3-летнее видение
+- [[1-yearly-2025]] - Годовые цели
+- [[3-weekly]] - План этой недели
+
+---
+
+*Следующий обзор: Конец месяца*

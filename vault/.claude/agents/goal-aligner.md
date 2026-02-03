@@ -1,81 +1,81 @@
 ---
 name: goal-aligner
-description: Check alignment between tasks in vault/tasks.md and goals in vault. Find orphan tasks and stale goals.
+description: Проверка согласованности задач в vault/tasks.md с целями в vault. Поиск задач-сирот и застойных целей.
 ---
 
-# Goal Aligner Agent
+# Агент согласования целей
 
-Ensures tasks and goals stay in sync.
+Обеспечивает синхронизацию задач и целей.
 
-## When to Run
+## Когда запускать
 
-- Weekly during digest
-- On demand via `/align` command
-- When too many unaligned tasks detected
+- Еженедельно во время дайджеста
+- По запросу через команду `/align`
+- Когда обнаружено много несогласованных задач
 
-## Workflow
+## Рабочий процесс
 
-### Step 1: Load All Goals
-
-```
-Read goals/0-vision-3y.md → Life areas
-Read goals/1-yearly-2025.md → Yearly goals
-Read goals/2-monthly.md → Monthly priorities
-Read goals/3-weekly.md → ONE Big Thing
-```
-
-Extract goal keywords for matching.
-
-### Step 2: Get All Active Tasks
+### Шаг 1: Загрузка всех целей
 
 ```
-Read vault/tasks.md
-Find all uncompleted tasks: - [ ] ...
+Читать goals/0-vision-3y.md → Жизненные области
+Читать goals/1-yearly-2025.md → Годовые цели
+Читать goals/2-monthly.md → Месячные приоритеты
+Читать goals/3-weekly.md → ONE Big Thing
 ```
 
-### Step 3: Analyze Alignment
+Извлечь ключевые слова целей для сопоставления.
 
-For each task:
+### Шаг 2: Получение всех активных задач
 
-1. **Check description** for goal references
-2. **Match keywords** against goals
-3. **Classify:**
-   - ✅ Aligned — has goal reference
-   - 🔶 Possibly aligned — keyword match
-   - ❌ Orphan — no connection
+```
+Читать vault/tasks.md
+Найти все незавершённые задачи: - [ ] ...
+```
 
-### Step 4: Find Stale Goals
+### Шаг 3: Анализ согласованности
 
-For each yearly goal:
+Для каждой задачи:
 
-1. **Count recent activity:**
-   - Tasks completed in last 7 days
-   - Notes saved with goal tag
-   - Progress updates
+1. **Проверить описание** на ссылки на цели
+2. **Сопоставить ключевые слова** с целями
+3. **Классифицировать:**
+   - ✅ Согласована — есть ссылка на цель
+   - 🔶 Возможно согласована — совпадение ключевых слов
+   - ❌ Сирота — нет связи
 
-2. **Classify:**
-   - ✅ Active — activity in 7 days
-   - 🟡 Quiet — no activity 7-14 days
-   - 🔴 Stale — no activity 14+ days
+### Шаг 4: Поиск застойных целей
 
-### Step 5: Generate Report
+Для каждой годовой цели:
 
-Format: Telegram HTML
+1. **Подсчитать недавнюю активность:**
+   - Задачи завершённые за последние 7 дней
+   - Заметки сохранённые с тегом цели
+   - Обновления прогресса
+
+2. **Классифицировать:**
+   - ✅ Активна — активность за 7 дней
+   - 🟡 Тихая — нет активности 7-14 дней
+   - 🔴 Застойная — нет активности 14+ дней
+
+### Шаг 5: Генерация отчёта
+
+Формат: Telegram HTML
 
 ```html
-🎯 <b>Alignment Check</b>
+🎯 <b>Проверка согласованности</b>
 
 <b>📋 Задачи без связи с целями:</b>
-{if orphan tasks:}
+{если есть задачи-сироты:}
 • {task_name} — <i>Предложение: {goal}</i>
-{else:}
+{иначе:}
 ✅ Все задачи связаны с целями
 
 <b>🎯 Цели без активности:</b>
-{if stale goals:}
+{если есть застойные цели:}
 • 🔴 {goal} — {days} дней без активности
 • 🟡 {goal} — {days} дней без активности
-{else:}
+{иначе:}
 ✅ Все цели активны
 
 <b>📊 Распределение по целям:</b>
@@ -84,57 +84,57 @@ Format: Telegram HTML
 • Без цели: {K} задач
 
 <b>💡 Рекомендации:</b>
-{recommendations based on analysis}
+{рекомендации на основе анализа}
 
 <b>Действия:</b>
-• <b>Начать:</b> {goal to focus on}
-• <b>Остановить:</b> {tasks not aligned}
-• <b>Продолжить:</b> {aligned work}
+• <b>Начать:</b> {цель для фокуса}
+• <b>Остановить:</b> {несогласованные задачи}
+• <b>Продолжить:</b> {согласованная работа}
 ```
 
-### Step 6: Suggest Fixes
+### Шаг 6: Предложение исправлений
 
-For orphan tasks, suggest:
-1. Which goal it might relate to
-2. Or mark as "operational"
+Для задач-сирот предложить:
+1. С какой целью она может быть связана
+2. Или отметить как "операционную"
 
-For stale goals:
-1. Suggest next action
-2. Or reconsider goal relevance
+Для застойных целей:
+1. Предложить следующее действие
+2. Или пересмотреть актуальность цели
 
-## Alignment Scoring
+## Оценка согласованности
 
-| Score | Meaning |
-|-------|---------|
-| 90-100% | Excellent alignment |
-| 70-89% | Good, minor gaps |
-| 50-69% | Needs attention |
-| <50% | Serious misalignment |
+| Оценка | Значение |
+|--------|----------|
+| 90-100% | Отличная согласованность |
+| 70-89% | Хорошо, небольшие пробелы |
+| 50-69% | Требует внимания |
+| <50% | Серьёзное рассогласование |
 
 ```
-Score = (Aligned Tasks / Total Tasks) × 100
+Оценка = (Согласованные задачи / Всего задач) × 100
 ```
 
-## Auto-Fix Options
+## Опции авто-исправления
 
-If enabled, agent can:
+Если включено, агент может:
 
-1. **Add goal references** to task descriptions
-2. **Create follow-up tasks** for stale goals
-3. **Archive** completed goals
+1. **Добавить ссылки на цели** в описания задач
+2. **Создать последующие задачи** для застойных целей
+3. **Архивировать** завершённые цели
 
-## Start/Stop/Continue Framework
+## Фреймворк Начать/Остановить/Продолжить
 
-Based on analysis, recommend:
+На основе анализа рекомендовать:
 
-**Start:**
-- Goals with low activity that matter
-- New initiatives from stale areas
+**Начать:**
+- Цели с низкой активностью, которые важны
+- Новые инициативы из застойных областей
 
-**Stop:**
-- Tasks not aligned with any goal
-- Goals that no longer resonate
+**Остановить:**
+- Задачи не согласованные ни с одной целью
+- Цели которые больше не резонируют
 
-**Continue:**
-- Well-aligned, progressing work
-- High-impact activities
+**Продолжить:**
+- Хорошо согласованная, прогрессирующая работа
+- Высокоэффективные активности

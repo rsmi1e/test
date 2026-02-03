@@ -1,4 +1,4 @@
-"""Deepgram transcription service."""
+"""Сервис транскрипции Deepgram."""
 
 import logging
 
@@ -8,22 +8,22 @@ logger = logging.getLogger(__name__)
 
 
 class DeepgramTranscriber:
-    """Service for transcribing audio using Deepgram Nova-3."""
+    """Сервис для транскрибации аудио через Deepgram Nova-3."""
 
     def __init__(self, api_key: str) -> None:
         self.client = AsyncDeepgramClient(api_key=api_key)
 
     async def transcribe(self, audio_bytes: bytes) -> str:
-        """Transcribe audio bytes to text.
+        """Транскрибировать аудио-байты в текст.
 
         Args:
-            audio_bytes: Audio file content
+            audio_bytes: Содержимое аудио-файла
 
         Returns:
-            Transcribed text
+            Транскрибированный текст
 
         Raises:
-            Exception: If transcription fails
+            Exception: Если транскрипция не удалась
         """
         logger.info("Starting transcription, audio size: %d bytes", len(audio_bytes))
 

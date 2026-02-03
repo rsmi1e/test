@@ -1,19 +1,19 @@
-# Learnings
+# Наработки
 
-Map of Content for learnings and insights.
+Карта содержания для наработок и инсайтов.
 
-## Recent
+## Последние
 
-<!-- New learnings will appear here -->
+<!-- Новые наработки появляются здесь -->
 
-## By Topic
+## По темам
 
-### Topic 1
-<!-- Links to related learnings -->
+### Тема 1
+<!-- Ссылки на связанные наработки -->
 
-### Topic 2
-<!-- Links to related learnings -->
+### Тема 2
+<!-- Ссылки на связанные наработки -->
 
 ---
 
-*Updated automatically by the processor*
+*Обновляется автоматически процессором*

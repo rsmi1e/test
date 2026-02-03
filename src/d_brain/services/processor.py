@@ -1,4 +1,4 @@
-"""Claude processing service."""
+"""Сервис обработки Claude."""
 
 import logging
 import subprocess
@@ -8,20 +8,20 @@ from typing import Any
 
 logger = logging.getLogger(__name__)
 
-DEFAULT_TIMEOUT = 1200  # 20 minutes
+DEFAULT_TIMEOUT = 1200  # 20 минут
 
 
 class ClaudeProcessor:
-    """Service for triggering Claude Code processing."""
+    """Сервис для запуска обработки Claude Code."""
 
     def __init__(self, vault_path: Path) -> None:
         self.vault_path = Path(vault_path)
 
     def _load_skill_content(self) -> str:
-        """Load dbrain-processor skill content for inclusion in prompt.
+        """Загрузить содержимое скилла dbrain-processor для включения в промпт.
 
-        NOTE: @vault/ references don't work in --print mode,
-        so we must include skill content directly in the prompt.
+        ПРИМЕЧАНИЕ: @vault/ ссылки не работают в режиме --print,
+        поэтому мы должны включить содержимое скилла прямо в промпт.
         """
         skill_path = self.vault_path / ".claude/skills/dbrain-processor/SKILL.md"
         if skill_path.exists():
@@ -29,14 +29,14 @@ class ClaudeProcessor:
         return ""
 
     def _load_tasks_reference(self) -> str:
-        """Load tasks reference for inclusion in prompt."""
+        """Загрузить справку по задачам для включения в промпт."""
         ref_path = self.vault_path / ".claude/skills/dbrain-processor/references/tasks.md"
         if ref_path.exists():
             return ref_path.read_text()
         return ""
 
     def _html_to_markdown(self, html: str) -> str:
-        """Convert Telegram HTML to Obsidian Markdown."""
+        """Конвертировать Telegram HTML в Obsidian Markdown."""
         import re
 
         text = html
@@ -48,7 +48,7 @@ class ClaudeProcessor:
         text = re.sub(r"<code>(.*?)</code>", r"`\1`", text)
         # <s>text</s> → ~~text~~
         text = re.sub(r"<s>(.*?)</s>", r"~~\1~~", text)
-        # Remove <u> (no Markdown equivalent, just keep text)
+        # Удаляем <u> (нет эквивалента в Markdown, просто оставляем текст)
         text = re.sub(r"</?u>", "", text)
         # <a href="url">text</a> → [text](url)
         text = re.sub(r'<a href="([^"]+)">([^<]+)</a>', r"[\2](\1)", text)
@@ -56,16 +56,16 @@ class ClaudeProcessor:
         return text
 
     def _save_weekly_summary(self, report_html: str, week_date: date) -> Path:
-        """Save weekly summary to vault/summaries/YYYY-WXX-summary.md."""
-        # Calculate ISO week number
+        """Сохранить недельный отчёт в vault/summaries/YYYY-WXX-summary.md."""
+        # Вычисляем номер недели по ISO
         year, week, _ = week_date.isocalendar()
         filename = f"{year}-W{week:02d}-summary.md"
         summary_path = self.vault_path / "summaries" / filename
 
-        # Convert HTML to Markdown for Obsidian
+        # Конвертируем HTML в Markdown для Obsidian
         content = self._html_to_markdown(report_html)
 
-        # Add frontmatter
+        # Добавляем frontmatter
         frontmatter = f"""---
 date: {week_date.isoformat()}
 type: weekly-summary
@@ -78,12 +78,12 @@ week: {year}-W{week:02d}
         return summary_path
 
     def _update_weekly_moc(self, summary_path: Path) -> None:
-        """Add link to new summary in MOC-weekly.md."""
+        """Добавить ссылку на новый отчёт в MOC-weekly.md."""
         moc_path = self.vault_path / "MOC" / "MOC-weekly.md"
         if moc_path.exists():
             content = moc_path.read_text()
             link = f"- [[summaries/{summary_path.name}|{summary_path.stem}]]"
-            # Insert after "## Previous Weeks" if not already there
+            # Вставляем после "## Previous Weeks", если ещё не добавлено
             if summary_path.stem not in content:
                 content = content.replace(
                     "## Previous Weeks\n",
@@ -93,13 +93,13 @@ week: {year}-W{week:02d}
                 logger.info("Updated MOC-weekly.md with link to %s", summary_path.stem)
 
     def process_daily(self, day: date | None = None) -> dict[str, Any]:
-        """Process daily file with Claude.
+        """Обработать ежедневный файл через Claude.
 
         Args:
-            day: Date to process (default: today)
+            day: Дата для обработки (по умолчанию: сегодня)
 
         Returns:
-            Processing report as dict
+            Отчёт обработки как dict
         """
         if day is None:
             day = date.today()
@@ -113,7 +113,7 @@ week: {year}-W{week:02d}
                 "processed_entries": 0,
             }
 
-        # Load skill content directly (@ references don't work in --print mode)
+        # Загружаем содержимое скилла напрямую (@ ссылки не работают в режиме --print)
         skill_content = self._load_skill_content()
 
         prompt = f"""Сегодня {day}. Выполни ежедневную обработку.
@@ -157,11 +157,11 @@ CRITICAL OUTPUT FORMAT:
                     "processed_entries": 0,
                 }
 
-            # Return human-readable output
+            # Возвращаем человекочитаемый вывод
             output = result.stdout.strip()
             return {
                 "report": output,
-                "processed_entries": 1,  # успешно обработано
+                "processed_entries": 1,  # Успешно обработано
             }
 
         except subprocess.TimeoutExpired:
@@ -184,17 +184,17 @@ CRITICAL OUTPUT FORMAT:
             }
 
     def execute_prompt(self, user_prompt: str) -> dict[str, Any]:
-        """Execute arbitrary prompt with Claude.
+        """Выполнить произвольный промпт через Claude.
 
         Args:
-            user_prompt: User's natural language request
+            user_prompt: Запрос пользователя на естественном языке
 
         Returns:
-            Execution report as dict
+            Отчёт выполнения как dict
         """
         today = date.today()
 
-        # Load tasks reference for task operations
+        # Загружаем справку по задачам для операций с задачами
         tasks_ref = self._load_tasks_reference()
 
         prompt = f"""Ты - персональный ассистент d-brain.
@@ -267,10 +267,10 @@ EXECUTION:
             return {"error": str(e), "processed_entries": 0}
 
     def generate_weekly(self) -> dict[str, Any]:
-        """Generate weekly digest with Claude.
+        """Сгенерировать недельный дайджест через Claude.
 
         Returns:
-            Weekly digest report as dict
+            Отчёт недельного дайджеста как dict
         """
         today = date.today()
 
@@ -318,7 +318,7 @@ CRITICAL OUTPUT FORMAT:
 
             output = result.stdout.strip()
 
-            # Save to summaries/ and update MOC
+            # Сохраняем в summaries/ и обновляем MOC
             try:
                 summary_path = self._save_weekly_summary(output, today)
                 self._update_weekly_moc(summary_path)

@@ -2,66 +2,66 @@
 paths: "daily/**/*.md"
 ---
 
-# Daily Notes Format
+# Формат дневных заметок
 
-Rules for daily capture files in `daily/` folder.
+Правила для дневных файлов захвата в папке `daily/`.
 
-## File Naming
+## Именование файлов
 
-- Format: `YYYY-MM-DD.md`
-- Example: `2024-12-20.md`
-- One file per day
+- Формат: `YYYY-MM-DD.md`
+- Пример: `2024-12-20.md`
+- Один файл в день
 
-## Entry Format
+## Формат записи
 
-Each entry follows this structure:
+Каждая запись следует этой структуре:
 
 ```markdown
-## HH:MM [type]
-Content of the entry
+## HH:MM [тип]
+Содержимое записи
 ```
 
-### Entry Types
+### Типы записей
 
-| Type | Description |
-|------|-------------|
-| `[voice]` | Transcribed voice message |
-| `[text]` | Direct text message |
-| `[forward from: Name]` | Forwarded message with source |
-| `[photo]` | Image with embed |
+| Тип | Описание |
+|-----|----------|
+| `[voice]` | Транскрибированное голосовое сообщение |
+| `[text]` | Прямое текстовое сообщение |
+| `[forward from: Имя]` | Пересланное сообщение с источником |
+| `[photo]` | Изображение со вставкой |
 
-### Photo Entries
+### Записи с фото
 
-Photos include Obsidian embed:
+Фото включают вставку Obsidian:
 
 ```markdown
 ## 14:30 [photo]
 ![[attachments/2024-12-20/img-143025.jpg]]
 
-Optional description or transcribed text from photo
+Опциональное описание или транскрибированный текст с фото
 ```
 
-## Processing Rules
+## Правила обработки
 
-When processing daily files:
+При обработке дневных файлов:
 
-1. **Read chronologically** — entries are timestamped
-2. **Classify each entry** — task, idea, reflection, learning, project
-3. **Check for photos** — analyze with vision if present
-4. **Extract actionable items** — create tasks in vault/tasks.md
-5. **Save valuable thoughts** — move to `thoughts/` categories
-6. **Mark as processed** — after successful processing
+1. **Читать хронологически** — записи имеют метки времени
+2. **Классифицировать каждую запись** — задача, идея, размышление, наработка, проект
+3. **Проверять наличие фото** — анализировать с помощью vision если есть
+4. **Извлекать действия** — создавать задачи в vault/tasks.md
+5. **Сохранять ценные мысли** — перемещать в категории `thoughts/`
+6. **Отмечать как обработанное** — после успешной обработки
 
-## Do NOT
+## НЕ ДЕЛАТЬ
 
-- Modify original entries
-- Delete entries before archiving
-- Change timestamps
-- Add content between entries
+- Изменять оригинальные записи
+- Удалять записи до архивирования
+- Менять временные метки
+- Добавлять содержимое между записями
 
-## After Processing
+## После обработки
 
-Add processing marker at end of file:
+Добавить маркер обработки в конец файла:
 
 ```markdown
 ---

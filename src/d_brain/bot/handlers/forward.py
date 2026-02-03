@@ -1,4 +1,4 @@
-"""Forwarded message handler."""
+"""Обработчик пересланных сообщений."""
 
 import logging
 from datetime import datetime
@@ -15,14 +15,14 @@ logger = logging.getLogger(__name__)
 
 @router.message(lambda m: m.forward_origin is not None)
 async def handle_forward(message: Message) -> None:
-    """Handle forwarded messages."""
+    """Обработка пересланных сообщений."""
     if not message.from_user:
         return
 
     settings = get_settings()
     storage = VaultStorage(settings.vault_path)
 
-    # Determine source name
+    # Определяем имя источника
     source_name = "Unknown"
     origin = message.forward_origin
 

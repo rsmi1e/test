@@ -4,104 +4,104 @@ period: 2025
 updated: YYYY-MM-DD
 ---
 
-# Goals 2025
+# Цели 2025
 
-## Annual Theme
+## Тема года
 
-<!-- One word or phrase that defines this year -->
-<!-- Example: "Foundation", "Growth", "Balance" -->
-
----
-
-## Career & Business
-
-### Goal 1: [Your Goal]
-<!-- What do you want to achieve professionally? -->
-
-**Success Metrics:**
-- [ ] Metric 1
-- [ ] Metric 2
-
-**Quarterly Milestones:**
-- Q1: [milestone]
-- Q2: [milestone]
-- Q3: [milestone]
-- Q4: [milestone]
+<!-- Одно слово или фраза, определяющая этот год -->
+<!-- Пример: "Фундамент", "Рост", "Баланс" -->
 
 ---
 
-## Health & Energy
+## Карьера и бизнес
 
-### Goal 1: [Your Goal]
-<!-- What health habits do you want to build? -->
+### Цель 1: [Ваша цель]
+<!-- Чего вы хотите достичь профессионально? -->
 
-**Success Metrics:**
-- [ ] Metric 1
-- [ ] Metric 2
+**Метрики успеха:**
+- [ ] Метрика 1
+- [ ] Метрика 2
 
----
-
-## Relationships
-
-### Goal 1: [Your Goal]
-<!-- How do you want to improve your relationships? -->
-
-**Success Metrics:**
-- [ ] Metric 1
-- [ ] Metric 2
+**Квартальные вехи:**
+- Q1: [веха]
+- Q2: [веха]
+- Q3: [веха]
+- Q4: [веха]
 
 ---
 
-## Personal Growth
+## Здоровье и энергия
 
-### Goal 1: [Your Goal]
-<!-- What skills or habits do you want to develop? -->
+### Цель 1: [Ваша цель]
+<!-- Какие привычки здоровья вы хотите выстроить? -->
 
-**Success Metrics:**
-- [ ] Metric 1
-- [ ] Metric 2
-
----
-
-## Financial
-
-### Goal 1: [Your Goal]
-<!-- What financial milestones do you want to reach? -->
-
-**Success Metrics:**
-- [ ] Metric 1
-- [ ] Metric 2
+**Метрики успеха:**
+- [ ] Метрика 1
+- [ ] Метрика 2
 
 ---
 
-## Progress Dashboard
+## Отношения
 
-| Area | Goal | Progress | Status |
-|------|------|----------|--------|
-| Career | [goal] | 0% | --- |
-| Health | [goal] | 0% | --- |
-| Relationships | [goal] | 0% | --- |
-| Growth | [goal] | 0% | --- |
-| Financial | [goal] | 0% | --- |
+### Цель 1: [Ваша цель]
+<!-- Как вы хотите улучшить свои отношения? -->
 
----
-
-## Monthly Review Log
-
-| Month | Key Wins | Adjustments |
-|-------|----------|-------------|
-| Jan | | |
-| Feb | | |
-| Mar | | |
+**Метрики успеха:**
+- [ ] Метрика 1
+- [ ] Метрика 2
 
 ---
 
-## Links
+## Личностный рост
 
-- [[0-vision-3y]] - 3-year vision
-- [[2-monthly]] - Current month focus
-- [[3-weekly]] - This week's plan
+### Цель 1: [Ваша цель]
+<!-- Какие навыки или привычки вы хотите развить? -->
+
+**Метрики успеха:**
+- [ ] Метрика 1
+- [ ] Метрика 2
 
 ---
 
-*Next Review: End of January*
+## Финансы
+
+### Цель 1: [Ваша цель]
+<!-- Каких финансовых вех вы хотите достичь? -->
+
+**Метрики успеха:**
+- [ ] Метрика 1
+- [ ] Метрика 2
+
+---
+
+## Панель прогресса
+
+| Область | Цель | Прогресс | Статус |
+|---------|------|----------|--------|
+| Карьера | [цель] | 0% | --- |
+| Здоровье | [цель] | 0% | --- |
+| Отношения | [цель] | 0% | --- |
+| Рост | [цель] | 0% | --- |
+| Финансы | [цель] | 0% | --- |
+
+---
+
+## Журнал месячных обзоров
+
+| Месяц | Ключевые победы | Корректировки |
+|-------|-----------------|---------------|
+| Янв | | |
+| Фев | | |
+| Мар | | |
+
+---
+
+## Ссылки
+
+- [[0-vision-3y]] - 3-летнее видение
+- [[2-monthly]] - Фокус текущего месяца
+- [[3-weekly]] - План этой недели
+
+---
+
+*Следующий обзор: Конец января*

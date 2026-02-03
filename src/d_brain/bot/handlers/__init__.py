@@ -1,4 +1,4 @@
-"""Bot message handlers."""
+"""Обработчики сообщений бота."""
 
 from d_brain.bot.handlers import (
     buttons,

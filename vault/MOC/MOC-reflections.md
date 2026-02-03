@@ -1,19 +1,19 @@
-# Reflections
+# Размышления
 
-Map of Content for personal reflections.
+Карта содержания для личных размышлений.
 
-## Recent
+## Последние
 
-<!-- Recent reflections will appear here -->
+<!-- Последние размышления появляются здесь -->
 
-## By Theme
+## По темам
 
-### Theme 1
-<!-- Links to related reflections -->
+### Тема 1
+<!-- Ссылки на связанные размышления -->
 
-### Theme 2
-<!-- Links to related reflections -->
+### Тема 2
+<!-- Ссылки на связанные размышления -->
 
 ---
 
-*Updated automatically by the processor*
+*Обновляется автоматически процессором*

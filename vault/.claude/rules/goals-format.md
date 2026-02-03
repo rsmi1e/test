@@ -2,33 +2,33 @@
 paths: "goals/**/*.md"
 ---
 
-# Goals Format
+# Формат целей
 
-Rules for goal files in `goals/` folder.
+Правила для файлов целей в папке `goals/`.
 
-## File Structure
+## Структура файлов
 
 ```
 goals/
-├── 0-vision-3y.md   # 3-year vision by life areas
-├── 1-yearly-2025.md # Annual goals with quarterly breakdown
-├── 2-monthly.md     # Current month priorities
-└── 3-weekly.md      # This week's focus + ONE Big Thing
+├── 0-vision-3y.md   # 3-летнее видение по жизненным областям
+├── 1-yearly-2025.md # Годовые цели с квартальной разбивкой
+├── 2-monthly.md     # Приоритеты текущего месяца
+└── 3-weekly.md      # Фокус на неделю + ONE Big Thing
 ```
 
-## Hierarchy Principle
+## Принцип иерархии
 
-Goals cascade from long-term to daily:
+Цели каскадируются от долгосрочных к дневным:
 
 ```
-3-Year Vision (life direction)
-    → Yearly Goals (annual objectives)
-        → Monthly Focus (current priorities)
-            → Weekly Plan (this week's actions)
-                → Daily Tasks (today in vault/tasks.md)
+3-летнее видение (жизненное направление)
+    → Годовые цели (ежегодные задачи)
+        → Месячный фокус (текущие приоритеты)
+            → Недельный план (действия на эту неделю)
+                → Дневные задачи (сегодня в vault/tasks.md)
 ```
 
-## Required Frontmatter
+## Обязательный Frontmatter
 
 ```yaml
 ---
@@ -38,66 +38,66 @@ updated: YYYY-MM-DD
 ---
 ```
 
-## Progress Tracking
+## Отслеживание прогресса
 
-Use consistent progress format:
+Используйте единый формат прогресса:
 
-| Symbol | Meaning |
-|--------|---------|
-| 🔴 | 0-25% — Not started |
-| 🟡 | 26-50% — In progress |
-| 🟢 | 51-75% — Good progress |
-| ✅ | 76-100% — Complete |
+| Символ | Значение |
+|--------|----------|
+| 🔴 | 0-25% — Не начато |
+| 🟡 | 26-50% — В процессе |
+| 🟢 | 51-75% — Хороший прогресс |
+| ✅ | 76-100% — Завершено |
 
-Example:
+Пример:
 ```markdown
-| Goal | Progress | Status |
+| Цель | Прогресс | Статус |
 |------|----------|--------|
-| Ship MVP | 65% | 🟢 |
-| Fitness routine | 30% | 🟡 |
+| Запустить MVP | 65% | 🟢 |
+| Фитнес-рутина | 30% | 🟡 |
 ```
 
 ## ONE Big Thing
 
-Weekly file MUST contain ONE Big Thing:
+Недельный файл ДОЛЖЕН содержать ONE Big Thing:
 
 ```markdown
 ## ONE Big Thing
 
-> **If I accomplish nothing else, I will:**
-> [Single most important outcome]
+> **Если я не сделаю ничего другого, я:**
+> [Единственный самый важный результат]
 ```
 
-This is read by dbrain-processor for context.
+Это читается dbrain-processor для контекста.
 
-## Goal Limits
+## Лимиты целей
 
-- **Yearly:** Max 3 goals per life area
-- **Monthly:** Max 3 top priorities
-- **Weekly:** ONE Big Thing + 3 Must Do tasks
+- **Годовые:** Максимум 3 цели на жизненную область
+- **Месячные:** Максимум 3 топ-приоритета
+- **Недельные:** ONE Big Thing + 3 обязательные задачи
 
-## Linking Goals to Tasks
+## Связь целей с задачами
 
-When creating tasks, reference goals:
+При создании задач ссылайтесь на цели:
 
 ```markdown
-- [ ] [Task] — Связь: [[1-yearly-2025#Career]]
+- [ ] [Задача] — Связь: [[1-yearly-2025#Карьера]]
 ```
 
-## Stale Goal Warning
+## Предупреждение о застое цели
 
-Goals without activity for 7+ days trigger warning in report.
+Цели без активности 7+ дней вызывают предупреждение в отчёте.
 
-Track "last touched" via:
-- Task completion in vault/tasks.md
-- Note saved related to goal
-- Progress % update
+Отслеживайте "последнее касание" через:
+- Завершение задачи в vault/tasks.md
+- Сохранение заметки, связанной с целью
+- Обновление прогресса в %
 
-## Review Cadence
+## Периодичность ревью
 
-| Level | Review Frequency |
-|-------|------------------|
-| Vision | Quarterly |
-| Yearly | Monthly |
-| Monthly | Weekly |
-| Weekly | Daily |
+| Уровень | Частота ревью |
+|---------|---------------|
+| Видение | Ежеквартально |
+| Годовые | Ежемесячно |
+| Месячные | Еженедельно |
+| Недельные | Ежедневно |

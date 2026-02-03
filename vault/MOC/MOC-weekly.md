@@ -1,15 +1,15 @@
-# Weekly Summary
+# Недельные итоги
 
-Map of Content for weekly summaries.
+Карта содержания для недельных итогов.
 
-## Current Week
+## Текущая неделя
 
-<!-- Link to current week summary -->
+<!-- Ссылка на итоги текущей недели -->
 
-## Previous Weeks
+## Прошлые недели
 
-<!-- Links to past week summaries -->
+<!-- Ссылки на итоги прошлых недель -->
 
 ---
 
-*Updated automatically by the processor*
+*Обновляется автоматически процессором*

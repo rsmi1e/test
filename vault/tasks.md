@@ -1,4 +1,4 @@
-# Tasks
+# Задачи
 
 <!-- Задачи в формате Obsidian Tasks plugin -->
 <!-- - [ ] Задача 📅 YYYY-MM-DD ⏫/🔼/🔽 -->

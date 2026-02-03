@@ -1,17 +1,17 @@
-"""Reply keyboards for Telegram bot."""
+"""Reply-клавиатуры для Telegram-бота."""
 
 from aiogram.types import ReplyKeyboardMarkup
 from aiogram.utils.keyboard import ReplyKeyboardBuilder
 
 
 def get_main_keyboard() -> ReplyKeyboardMarkup:
-    """Main reply keyboard with common commands."""
+    """Главная reply-клавиатура с основными командами."""
     builder = ReplyKeyboardBuilder()
-    # First row: main commands
+    # Первый ряд: основные команды
     builder.button(text="📊 Статус")
     builder.button(text="⚙️ Обработать")
     builder.button(text="📅 Неделя")
-    # Second row: additional
+    # Второй ряд: дополнительные
     builder.button(text="✨ Запрос")
     builder.button(text="❓ Помощь")
     builder.adjust(3, 2)  # 3 in first row, 2 in second

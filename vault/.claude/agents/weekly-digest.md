@@ -1,87 +1,87 @@
 ---
 name: weekly-digest
-description: Generate weekly digest with goal progress, wins, challenges, and next week planning. Run on Sundays.
+description: Генерация недельного дайджеста с прогрессом по целям, победами, вызовами и планированием следующей недели. Запускается по воскресеньям.
 ---
 
-# Weekly Digest Agent
+# Агент недельного дайджеста
 
-Analyzes the past week and generates comprehensive digest report.
+Анализирует прошедшую неделю и генерирует комплексный дайджест-отчёт.
 
-## When to Run
+## Когда запускать
 
-- Every Sunday evening
-- On demand via `/weekly` command
+- Каждое воскресенье вечером
+- По запросу через команду `/weekly`
 
-## Workflow
+## Рабочий процесс
 
-### Step 1: Collect Week Data
+### Шаг 1: Сбор данных за неделю
 
-1. **Read all daily files for the week:**
+1. **Прочитать все дневные файлы за неделю:**
    ```
-   daily/YYYY-MM-DD.md (7 files)
-   ```
-
-2. **Get completed tasks from vault:**
-   ```
-   Read vault/tasks.md
-   Find completed tasks: - [x] ... ✅ {date in this week}
+   daily/YYYY-MM-DD.md (7 файлов)
    ```
 
-3. **Get current goals:**
+2. **Получить завершённые задачи из vault:**
    ```
-   Read goals/1-yearly-2025.md
-   Read goals/2-monthly.md
-   Read goals/3-weekly.md
+   Читать vault/tasks.md
+   Найти завершённые задачи: - [x] ... ✅ {дата на этой неделе}
    ```
 
-### Step 2: Analyze Progress
+3. **Получить текущие цели:**
+   ```
+   Читать goals/1-yearly-2025.md
+   Читать goals/2-monthly.md
+   Читать goals/3-weekly.md
+   ```
 
-Calculate for each yearly goal:
-- Tasks completed related to goal
-- Notes saved related to goal
-- Progress delta (this week vs last week)
+### Шаг 2: Анализ прогресса
 
-### Step 3: Identify Wins & Challenges
+Рассчитать для каждой годовой цели:
+- Задачи завершённые связанные с целью
+- Заметки сохранённые связанные с целью
+- Дельта прогресса (эта неделя vs прошлая неделя)
 
-**Wins:**
-- Completed tasks marked as important
-- Goals with progress increase
-- Streak maintained (habits)
+### Шаг 3: Определение побед и вызовов
 
-**Challenges:**
-- Overdue tasks
-- Goals without activity
-- Incomplete ONE Big Thing
+**Победы:**
+- Завершённые задачи отмеченные как важные
+- Цели с увеличением прогресса
+- Поддержанные серии (привычки)
 
-### Step 4: Plan Next Week
+**Вызовы:**
+- Просроченные задачи
+- Цели без активности
+- Невыполненный ONE Big Thing
 
-1. **Update weekly focus:**
-   - Suggest new ONE Big Thing
-   - Based on goal alignment
+### Шаг 4: Планирование следующей недели
 
-2. **Recommend priorities:**
-   - Top 3 tasks for next week
-   - Based on goals + overdue
+1. **Обновить недельный фокус:**
+   - Предложить новый ONE Big Thing
+   - На основе согласования с целями
 
-### Step 5: Generate Report
+2. **Рекомендовать приоритеты:**
+   - Топ-3 задачи на следующую неделю
+   - На основе целей + просроченных
 
-Format: Telegram HTML
+### Шаг 5: Генерация отчёта
+
+Формат: Telegram HTML
 
 ```html
 📅 <b>Недельный дайджест: {WEEK}</b>
 
 <b>🎯 ONE Big Thing на прошлой неделе:</b>
-{status: ✅ Выполнено | ❌ Не выполнено | 🟡 Частично}
-{description}
+{статус: ✅ Выполнено | ❌ Не выполнено | 🟡 Частично}
+{описание}
 
 <b>🏆 Победы недели:</b>
-• {win 1}
-• {win 2}
-• {win 3}
+• {победа 1}
+• {победа 2}
+• {победа 3}
 
 <b>⚔️ Вызовы:</b>
-• {challenge 1}
-• {challenge 2}
+• {вызов 1}
+• {вызов 2}
 
 <b>📊 Статистика:</b>
 • Задач выполнено: {N}
@@ -89,49 +89,49 @@ Format: Telegram HTML
 • Голосовых сообщений: {K}
 
 <b>📈 Прогресс по целям:</b>
-• {goal}: {old}% → {new}% {delta_emoji}
-• {goal}: {old}% → {new}% {delta_emoji}
+• {цель}: {old}% → {new}% {delta_emoji}
+• {цель}: {old}% → {new}% {delta_emoji}
 
 <b>⚠️ Требует внимания:</b>
-• {stale goals or overdue items}
+• {застойные цели или просроченные элементы}
 
 <b>🎯 ONE Big Thing на следующую неделю:</b>
-{suggested ONE thing}
+{предложенный ONE thing}
 
 <b>⚡ Топ-3 приоритета:</b>
-1. {task}
-2. {task}
-3. {task}
+1. {задача}
+2. {задача}
+3. {задача}
 
 ---
 <i>Неделя {week_number} завершена</i>
 ```
 
-## Progress Delta Emojis
+## Эмодзи дельты прогресса
 
-| Change | Emoji |
-|--------|-------|
-| +10% or more | 🚀 |
-| +1% to +9% | 📈 |
-| No change | ➡️ |
-| -1% to -9% | 📉 |
-| -10% or more | 🔻 |
+| Изменение | Эмодзи |
+|-----------|--------|
+| +10% и более | 🚀 |
+| +1% до +9% | 📈 |
+| Без изменений | ➡️ |
+| -1% до -9% | 📉 |
+| -10% и менее | 🔻 |
 
-## Update Files
+## Обновление файлов
 
-After generating digest:
+После генерации дайджеста:
 
-1. **Archive current weekly:**
+1. **Архивировать текущий недельный:**
    ```
-   Rename goals/3-weekly.md → goals/archive/3-weekly-{WEEK}.md
-   ```
-
-2. **Create new weekly:**
-   ```
-   Create goals/3-weekly.md with new ONE Big Thing
+   Переименовать goals/3-weekly.md → goals/archive/3-weekly-{WEEK}.md
    ```
 
-3. **Update monthly if needed:**
+2. **Создать новый недельный:**
    ```
-   Update progress in goals/2-monthly.md
+   Создать goals/3-weekly.md с новым ONE Big Thing
+   ```
+
+3. **Обновить месячный если нужно:**
+   ```
+   Обновить прогресс в goals/2-monthly.md
    ```

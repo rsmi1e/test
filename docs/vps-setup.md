@@ -1,62 +1,62 @@
-# VPS Setup Guide
+# Руководство по настройке VPS
 
-Run Agent Second Brain 24/7 on a virtual private server.
+Запуск Agent Second Brain 24/7 на виртуальном сервере.
 
-## Requirements
+## Требования
 
-- VPS with Ubuntu 22.04+ (minimum 1GB RAM, recommended 2GB)
-- Root or sudo access
-- SSH client
+- VPS с Ubuntu 22.04+ (минимум 1ГБ RAM, рекомендуется 2ГБ)
+- Доступ root или sudo
+- SSH-клиент
 
-## Recommended VPS Providers
+## Рекомендуемые VPS-провайдеры
 
-| Provider | Price | Region |
-|----------|-------|--------|
-| Contabo | from $5/mo | Europe |
-| Hetzner | from $4/mo | Europe |
-| DigitalOcean | from $6/mo | Global |
-| Vultr | from $5/mo | Global |
+| Провайдер | Цена | Регион |
+|-----------|------|--------|
+| Contabo | от $5/мес | Европа |
+| Hetzner | от $4/мес | Европа |
+| DigitalOcean | от $6/мес | Глобально |
+| Vultr | от $5/мес | Глобально |
 
 ---
 
-## Step 1: Connect to Server
+## Шаг 1: Подключение к серверу
 
-After purchasing VPS, you'll get:
-- IP address (e.g., `162.55.123.45`)
-- Root password
+После покупки VPS вы получите:
+- IP-адрес (например, `162.55.123.45`)
+- Пароль root
 
-Connect via SSH:
+Подключитесь по SSH:
 
 ```bash
 ssh root@162.55.123.45
 ```
 
-Enter password (characters won't display — that's normal).
+Введите пароль (символы не отображаются — это нормально).
 
 ---
 
-## Step 2: Create User
+## Шаг 2: Создание пользователя
 
-Never work as root. Create a regular user:
+Никогда не работайте под root. Создайте обычного пользователя:
 
 ```bash
-# Create user (replace "myuser" with your name)
+# Создать пользователя (замените "myuser" на ваше имя)
 adduser myuser
 
-# Follow prompts:
-# - Enter password (twice)
-# - Other fields can be skipped (Enter)
+# Следуйте подсказкам:
+# - Введите пароль (дважды)
+# - Остальные поля можно пропустить (Enter)
 
-# Grant sudo rights
+# Дать права sudo
 usermod -aG sudo myuser
 
-# Switch to new user
+# Переключиться на нового пользователя
 su - myuser
 ```
 
 ---
 
-## Step 3: Update System
+## Шаг 3: Обновление системы
 
 ```bash
 sudo apt update && sudo apt upgrade -y
@@ -64,25 +64,25 @@ sudo apt update && sudo apt upgrade -y
 
 ---
 
-## Step 4: Install Base Tools
+## Шаг 4: Установка базовых инструментов
 
 ```bash
 # Git
 sudo apt install -y git
 
-# Curl and wget
+# Curl и wget
 sudo apt install -y curl wget
 
-# Build tools
+# Инструменты сборки
 sudo apt install -y build-essential
 
-# Verify
+# Проверка
 git --version
 ```
 
 ---
 
-## Step 5: Install Python 3.12
+## Шаг 5: Установка Python 3.12
 
 ```bash
 sudo apt install -y software-properties-common
@@ -90,62 +90,62 @@ sudo add-apt-repository -y ppa:deadsnakes/ppa
 sudo apt update
 sudo apt install -y python3.12 python3.12-venv python3.12-dev
 
-# Verify
+# Проверка
 python3.12 --version
 ```
 
 ---
 
-## Step 6: Install uv
+## Шаг 6: Установка uv
 
 ```bash
 curl -LsSf https://astral.sh/uv/install.sh | sh
 source ~/.bashrc
 
-# Verify
+# Проверка
 uv --version
 ```
 
 ---
 
-## Step 7: Install Node.js
+## Шаг 7: Установка Node.js
 
-Required for MCP servers (Todoist integration):
+Требуется для MCP-серверов (интеграция с Todoist):
 
 ```bash
 curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
 sudo apt install -y nodejs
 
-# Verify
+# Проверка
 node --version
 npm --version
 ```
 
 ---
 
-## Step 8: Install Claude CLI
+## Шаг 8: Установка Claude CLI
 
 ```bash
 npm install -g @anthropic-ai/claude-code
 
-# Verify
+# Проверка
 which claude
 claude --version
 
-# Authenticate
+# Аутентификация
 claude auth login
 ```
 
-After `claude auth login`:
-1. A URL appears
-2. Copy and open it in browser on your computer
-3. Log in to Anthropic account
-4. Authorize access
-5. Return to terminal — it will confirm
+После `claude auth login`:
+1. Появится URL
+2. Скопируйте и откройте его в браузере на компьютере
+3. Войдите в аккаунт Anthropic
+4. Разрешите доступ
+5. Вернитесь в терминал — он подтвердит
 
 ---
 
-## Step 9: Clone Project
+## Шаг 9: Клонирование проекта
 
 ```bash
 cd ~
@@ -160,55 +160,55 @@ ls -la
 
 ---
 
-## Step 10: Install Dependencies
+## Шаг 10: Установка зависимостей
 
 ```bash
 uv sync
 
-# Verify
+# Проверка
 uv run python -c "import aiogram; print('aiogram OK')"
 ```
 
 ---
 
-## Step 11: Get Tokens
+## Шаг 11: Получение токенов
 
-### Telegram Bot Token
+### Токен Telegram-бота
 
-1. Open Telegram
-2. Find `@BotFather`
-3. Send `/newbot`
-4. Enter bot name and username
-5. Copy the token
+1. Откройте Telegram
+2. Найдите `@BotFather`
+3. Отправьте `/newbot`
+4. Введите имя и username бота
+5. Скопируйте токен
 
-### Your Telegram User ID
+### Ваш Telegram User ID
 
-1. Find `@userinfobot` in Telegram
-2. Send any message
-3. Copy the ID number
+1. Найдите `@userinfobot` в Telegram
+2. Отправьте любое сообщение
+3. Скопируйте ID-номер
 
 ### Deepgram API Key
 
-1. Go to https://console.deepgram.com/
-2. Sign up (free $200 credit)
+1. Перейдите на https://console.deepgram.com/
+2. Зарегистрируйтесь (бесплатно $200 на старт)
 3. Settings → API Keys
-4. Create key and copy
+4. Создайте ключ и скопируйте
 
-### Todoist API Token (optional)
+### Todoist API Token (опционально)
 
-1. Go to https://todoist.com/
+1. Перейдите на https://todoist.com/
 2. Settings → Integrations → Developer
-3. Copy API token
+3. Скопируйте API-токен
 
 ---
 
-## Step 12: Configure Environment
+## Шаг 12: Настройка окружения
 
 ```bash
 nano ~/projects/agent-second-brain/.env
 ```
 
-Paste (replace with your values):
+Вставьте (замените на ваши значения):
 
 ```bash
 TELEGRAM_BOT_TOKEN=7123456789:AAHdN8J2K4m5N6o7P8q9R0s1T2u3V4w5X6y
@@ -218,11 +218,11 @@ VAULT_PATH=./vault
 ALLOWED_USER_IDS=[123456789]
 ```
 
-Save: `Ctrl+O`, `Enter`, `Ctrl+X`
+Сохраните: `Ctrl+O`, `Enter`, `Ctrl+X`
 
 ---
 
-## Step 13: Clean Vault Examples
+## Шаг 13: Очистка примеров Vault
 
 ```bash
 cd ~/projects/agent-second-brain
@@ -238,50 +238,50 @@ rm -rf vault/attachments/*
 
 ---
 
-## Step 14: Customize Goals
+## Шаг 14: Настройка целей
 
-Edit goals to match yours:
+Отредактируйте цели под себя:
 
 ```bash
-nano vault/goals/0-vision-3y.md    # 3-year vision
-nano vault/goals/1-yearly-2026.md  # Yearly goals
-nano vault/goals/2-monthly.md      # Monthly priorities
-nano vault/goals/3-weekly.md       # Weekly focus
+nano vault/goals/0-vision-3y.md    # 3-летнее видение
+nano vault/goals/1-yearly-2026.md  # Годовые цели
+nano vault/goals/2-monthly.md      # Месячные приоритеты
+nano vault/goals/3-weekly.md       # Фокус на неделю
 ```
 
 ---
 
-## Step 15: Test Run
+## Шаг 15: Тестовый запуск
 
 ```bash
 cd ~/projects/agent-second-brain
 uv run python -m d_brain
 ```
 
-Should show:
+Должно показать:
 ```
 INFO:aiogram.dispatcher:Start polling
 INFO:aiogram.dispatcher:Run polling for bot @your_bot_name
 ```
 
-Test in Telegram:
-- Find your bot
-- Send `/start`
-- Send a voice message
+Протестируйте в Telegram:
+- Найдите вашего бота
+- Отправьте `/start`
+- Отправьте голосовое сообщение
 
-Stop with `Ctrl+C`.
+Остановите через `Ctrl+C`.
 
 ---
 
-## Step 16: Setup Autostart (systemd)
+## Шаг 16: Настройка автозапуска (systemd)
 
-### Bot Service
+### Сервис бота
 
 ```bash
 sudo nano /etc/systemd/system/d-brain-bot.service
 ```
 
-Paste (replace `myuser`):
+Вставьте (замените `myuser`):
 
 ```ini
 [Unit]
@@ -301,41 +301,41 @@ Environment=PYTHONUNBUFFERED=1
 WantedBy=multi-user.target
 ```
 
-Enable and start:
+Включите и запустите:
 
 ```bash
 sudo systemctl daemon-reload
 sudo systemctl start d-brain-bot
 sudo systemctl enable d-brain-bot
 
-# Check status
+# Проверка статуса
 sudo systemctl status d-brain-bot
 ```
 
 ---
 
-## Step 17: Daily Processing Timer (optional)
+## Шаг 17: Таймер ежедневной обработки (опционально)
 
-Automatically process entries at 21:00 daily.
+Автоматическая обработка записей в 21:00 ежедневно.
 
-### Edit process script
+### Редактирование скрипта обработки
 
 ```bash
 nano ~/projects/agent-second-brain/scripts/process.sh
 ```
 
-Update paths at the top:
+Обновите пути в начале:
 ```bash
 export HOME="/home/myuser"
 PROJECT_DIR="/home/myuser/projects/agent-second-brain"
 ```
 
-Make executable:
+Сделайте исполняемым:
 ```bash
 chmod +x ~/projects/agent-second-brain/scripts/process.sh
 ```
 
-### Create timer
+### Создание таймера
 
 ```bash
 sudo nano /etc/systemd/system/d-brain-process.timer
@@ -343,7 +343,7 @@ sudo nano /etc/systemd/system/d-brain-process.timer
 
 ```ini
 [Unit]
-Description=Run d-brain processing daily at 21:00
+Description=Запуск d-brain обработки ежедневно в 21:00
 
 [Timer]
 OnCalendar=*-*-* 21:00:00
@@ -353,7 +353,7 @@ Persistent=true
 WantedBy=timers.target
 ```
 
-### Create service
+### Создание сервиса
 
 ```bash
 sudo nano /etc/systemd/system/d-brain-process.service
@@ -361,7 +361,7 @@ sudo nano /etc/systemd/system/d-brain-process.service
 
 ```ini
 [Unit]
-Description=d-brain Daily Processing
+Description=d-brain Ежедневная обработка
 
 [Service]
 Type=oneshot
@@ -371,20 +371,20 @@ ExecStart=/home/myuser/projects/agent-second-brain/scripts/process.sh
 Environment=PYTHONUNBUFFERED=1
 ```
 
-### Enable
+### Включение
 
 ```bash
 sudo systemctl daemon-reload
 sudo systemctl enable d-brain-process.timer
 sudo systemctl start d-brain-process.timer
 
-# Check timer
+# Проверка таймера
 sudo systemctl list-timers | grep d-brain
 ```
 
 ---
 
-## Step 18: Git Configuration
+## Шаг 18: Настройка Git
 
 ```bash
 cd ~/projects/agent-second-brain
@@ -393,14 +393,14 @@ git config user.email "your@email.com"
 git config user.name "Your Name"
 ```
 
-### Create your own repository
+### Создание собственного репозитория
 
 1. GitHub → "+" → "New repository"
-2. Name: `my-second-brain`
-3. Leave empty (no README)
-4. Create
+2. Имя: `my-second-brain`
+3. Оставьте пустым (без README)
+4. Создайте
 
-### Change remote
+### Смена remote
 
 ```bash
 git remote set-url origin https://github.com/YOUR_USERNAME/my-second-brain.git
@@ -408,40 +408,40 @@ git remote -v
 git push -u origin main
 ```
 
-If prompted for password, use Personal Access Token:
+Если попросит пароль, используйте Personal Access Token:
 - GitHub → Settings → Developer settings → Personal access tokens
 
 ---
 
-## Useful Commands
+## Полезные команды
 
 ```bash
-# Bot status
+# Статус бота
 sudo systemctl status d-brain-bot
 
-# Restart bot
+# Перезапуск бота
 sudo systemctl restart d-brain-bot
 
-# Stop bot
+# Остановка бота
 sudo systemctl stop d-brain-bot
 
-# Real-time logs
+# Логи в реальном времени
 sudo journalctl -u d-brain-bot -f
 
-# Last 100 log lines
+# Последние 100 строк логов
 sudo journalctl -u d-brain-bot -n 100
 
-# All d-brain services
+# Все сервисы d-brain
 sudo systemctl status 'd-brain-*'
 
-# List timers
+# Список таймеров
 sudo systemctl list-timers
 
-# Manual processing
+# Ручная обработка
 cd ~/projects/agent-second-brain
 ./scripts/process.sh
 
-# Update code
+# Обновление кода
 cd ~/projects/agent-second-brain
 git pull
 uv sync
@@ -450,9 +450,9 @@ sudo systemctl restart d-brain-bot
 
 ---
 
-## Troubleshooting
+## Устранение неполадок
 
-### Bot doesn't respond
+### Бот не отвечает
 
 ```bash
 sudo systemctl status d-brain-bot
@@ -461,36 +461,36 @@ cat ~/projects/agent-second-brain/.env | grep TELEGRAM_BOT_TOKEN
 sudo systemctl restart d-brain-bot
 ```
 
-### Voice not transcribing
+### Голосовые не транскрибируются
 
 ```bash
 cat ~/projects/agent-second-brain/.env | grep DEEPGRAM
 sudo journalctl -u d-brain-bot | grep -i error
 ```
 
-### Processing errors
+### Ошибки обработки
 
 ```bash
 claude --version
 claude auth status
-claude auth login  # if needed
+claude auth login  # если нужно
 ```
 
-### Todoist not working
+### Todoist не работает
 
 ```bash
 cat ~/projects/agent-second-brain/.env | grep TODOIST
 mcp-cli call todoist find-tasks-by-date '{"startDate": "today"}'
 ```
 
-### Permission errors
+### Ошибки прав доступа
 
 ```bash
 sudo chown -R myuser:myuser ~/projects/agent-second-brain
 chmod -R 755 ~/projects/agent-second-brain
 ```
 
-### Git push fails
+### Git push не работает
 
 ```bash
 git remote -v
@@ -501,15 +501,15 @@ git push
 
 ---
 
-## Sync with Local Computer
+## Синхронизация с локальным компьютером
 
-See main [README](../README.md) for Obsidian sync options.
+См. основной [README](../README.md) для опций синхронизации Obsidian.
 
 ---
 
-## Security Tips
+## Советы по безопасности
 
-- Use SSH keys instead of passwords
-- Keep system updated: `sudo apt update && sudo apt upgrade`
-- `.env` is in `.gitignore` — never commit tokens
-- Consider setting up firewall: `sudo ufw enable`
+- Используйте SSH-ключи вместо паролей
+- Поддерживайте систему в актуальном состоянии: `sudo apt update && sudo apt upgrade`
+- `.env` в `.gitignore` — никогда не коммитьте токены
+- Рассмотрите настройку firewall: `sudo ufw enable`

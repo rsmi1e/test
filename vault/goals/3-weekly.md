@@ -4,124 +4,124 @@ week: YYYY-WWW
 updated: YYYY-MM-DD
 ---
 
-# Weekly Focus
+# Недельный фокус
 
 ## ONE Big Thing
 
-> **If I accomplish nothing else, I will:**
-> [Single most important outcome for this week]
+> **Если я не сделаю ничего другого, я:**
+> [Единственный самый важный результат на эту неделю]
 
-<!-- This is read by the bot during daily processing -->
-
----
-
-## Week at a Glance
-
-**Week:** [X] of 52
-**Energy Level:** [High/Medium/Low]
-**Available Hours:** [X] hours focused work
+<!-- Это читается ботом во время ежедневной обработки -->
 
 ---
 
-## Priority Tasks
+## Неделя одним взглядом
 
-### Must Do (Non-negotiable)
-
-- [ ] Task 1 — Связь: [[1-yearly-2025#Goal]]
-- [ ] Task 2
-- [ ] Task 3
-
-### Should Do (Important)
-
-- [ ] Task 1
-- [ ] Task 2
-
-### Could Do (If time permits)
-
-- [ ] Task 1
-- [ ] Task 2
+**Неделя:** [X] из 52
+**Уровень энергии:** [Высокий/Средний/Низкий]
+**Доступных часов:** [X] часов сфокусированной работы
 
 ---
 
-## Daily Plan
+## Приоритетные задачи
 
-### Monday
+### Обязательно (Не подлежит обсуждению)
 
-- [ ] Task 1
-- [ ] Task 2
+- [ ] Задача 1 — Связь: [[1-yearly-2025#Цель]]
+- [ ] Задача 2
+- [ ] Задача 3
 
-### Tuesday
+### Желательно (Важно)
 
-- [ ] Task 1
-- [ ] Task 2
+- [ ] Задача 1
+- [ ] Задача 2
 
-### Wednesday
+### По возможности (Если останется время)
 
-- [ ] Task 1
-- [ ] Task 2
-
-### Thursday
-
-- [ ] Task 1
-- [ ] Task 2
-
-### Friday
-
-- [ ] Task 1
-- [ ] Task 2
-
-### Weekend
-
-- [ ] Rest / Family time
-- [ ] Optional task
+- [ ] Задача 1
+- [ ] Задача 2
 
 ---
 
-## Key Meetings & Events
+## План по дням
 
-| Day | Time | Event | Prep |
-|-----|------|-------|------|
-| Mon | | | |
-| Tue | | | |
+### Понедельник
+
+- [ ] Задача 1
+- [ ] Задача 2
+
+### Вторник
+
+- [ ] Задача 1
+- [ ] Задача 2
+
+### Среда
+
+- [ ] Задача 1
+- [ ] Задача 2
+
+### Четверг
+
+- [ ] Задача 1
+- [ ] Задача 2
+
+### Пятница
+
+- [ ] Задача 1
+- [ ] Задача 2
+
+### Выходные
+
+- [ ] Отдых / Время с семьёй
+- [ ] Опциональная задача
 
 ---
 
-## Habits Tracker
+## Ключевые встречи и события
 
-| Habit | Mon | Tue | Wed | Thu | Fri | Sat | Sun |
-|-------|-----|-----|-----|-----|-----|-----|-----|
-| [Habit 1] | | | | | | | |
-| [Habit 2] | | | | | | | |
-| [Habit 3] | | | | | | | |
+| День | Время | Событие | Подготовка |
+|------|-------|---------|------------|
+| Пн | | | |
+| Вт | | | |
 
 ---
 
-## End of Week Review
+## Трекер привычек
 
-### What Worked
+| Привычка | Пн | Вт | Ср | Чт | Пт | Сб | Вс |
+|----------|----|----|----|----|----|----|-----|
+| [Привычка 1] | | | | | | | |
+| [Привычка 2] | | | | | | | |
+| [Привычка 3] | | | | | | | |
+
+---
+
+## Обзор в конце недели
+
+### Что сработало
 
 -
 
-### What Didn't Work
+### Что не сработало
 
 -
 
-### Lessons Learned
+### Усвоенные уроки
 
 -
 
-### Next Week Focus
+### Фокус следующей недели
 
 >
 
 ---
 
-## Links
+## Ссылки
 
-- [[2-monthly]] - Monthly priorities
-- [[1-yearly-2025]] - Yearly goals
-- Previous: [[3-weekly-YYYY-WXX]]
+- [[2-monthly]] - Месячные приоритеты
+- [[1-yearly-2025]] - Годовые цели
+- Прошлая: [[3-weekly-YYYY-WXX]]
 
 ---
 
-*Week Started: YYYY-MM-DD*
+*Неделя началась: YYYY-MM-DD*

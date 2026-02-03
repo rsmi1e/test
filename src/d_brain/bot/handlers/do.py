@@ -1,4 +1,4 @@
-"""Handler for /do command - arbitrary Claude requests."""
+"""Обработчик команды /do - произвольные запросы к Claude."""
 
 import asyncio
 import logging
@@ -20,13 +20,13 @@ logger = logging.getLogger(__name__)
 
 @router.message(Command("do"))
 async def cmd_do(message: Message, command: CommandObject, state: FSMContext) -> None:
-    """Handle /do command."""
-    # Check for inline text: /do move overdue tasks
+    """Обработка команды /do."""
+    # Проверяем встроенный текст: /do перенеси просроченные задачи
     if command.args:
         await process_request(message, command.args)
         return
 
-    # Otherwise, wait for next message
+    # Иначе ждём следующее сообщение
     await state.set_state(DoCommandState.waiting_for_input)
     await message.answer(
         "🎯 <b>Что сделать?</b>\n\n"
@@ -36,12 +36,12 @@ async def cmd_do(message: Message, command: CommandObject, state: FSMContext) ->
 
 @router.message(DoCommandState.waiting_for_input)
 async def handle_do_input(message: Message, bot: Bot, state: FSMContext) -> None:
-    """Handle voice/text input after /do command."""
-    await state.clear()  # Clear state immediately
+    """Обработка голосового/текстового ввода после команды /do."""
+    await state.clear()  # Сразу очищаем состояние
 
     prompt = None
 
-    # Handle voice input
+    # Обработка голосового ввода
     if message.voice:
         await message.chat.do(action="typing")
         settings = get_settings()
@@ -74,10 +74,10 @@ async def handle_do_input(message: Message, bot: Bot, state: FSMContext) -> None
             await message.answer("❌ Не удалось распознать речь")
             return
 
-        # Echo transcription to user
+        # Отправляем транскрипцию пользователю
         await message.answer(f"🎤 <i>{prompt}</i>")
 
-    # Handle text input
+    # Обработка текстового ввода
     elif message.text:
         prompt = message.text
 
@@ -89,7 +89,7 @@ async def handle_do_input(message: Message, bot: Bot, state: FSMContext) -> None
 
 
 async def process_request(message: Message, prompt: str) -> None:
-    """Process the user's request with Claude."""
+    """Обработать запрос пользователя через Claude."""
     status_msg = await message.answer("⏳ Выполняю...")
 
     settings = get_settings()
@@ -120,5 +120,5 @@ async def process_request(message: Message, prompt: str) -> None:
     try:
         await status_msg.edit_text(formatted)
     except Exception:
-        # Fallback: send without HTML parsing
+        # Запасной вариант: отправить без HTML-парсинга
         await status_msg.edit_text(formatted, parse_mode=None)

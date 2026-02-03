@@ -1,3 +1,3 @@
-"""d-brain: Voice-first system for capturing thoughts and tasks."""
+"""d-brain: Голосовая система для записи мыслей и задач."""
 
 __version__ = "0.1.0"

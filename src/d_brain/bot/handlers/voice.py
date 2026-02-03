@@ -1,4 +1,4 @@
-"""Voice message handler."""
+"""Обработчик голосовых сообщений."""
 
 import logging
 from datetime import datetime
@@ -16,7 +16,7 @@ logger = logging.getLogger(__name__)
 
 @router.message(lambda m: m.voice is not None)
 async def handle_voice(message: Message, bot: Bot) -> None:
-    """Handle voice messages."""
+    """Обработка голосовых сообщений."""
     if not message.voice or not message.from_user:
         return
 

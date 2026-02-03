@@ -1,26 +1,26 @@
 #!/bin/bash
 
 # =============================================================================
-# Agent Second Brain - VPS Setup Script
+# Agent Second Brain - Скрипт настройки VPS
 # =============================================================================
-# One-command setup for your personal AI assistant
-# Usage: curl -fsSL https://raw.githubusercontent.com/YOUR_USER/agent-second-brain/main/setup.sh | bash
-# Or: bash setup.sh
+# Установка персонального AI-ассистента одной командой
+# Использование: curl -fsSL https://raw.githubusercontent.com/YOUR_USER/agent-second-brain/main/setup.sh | bash
+# Или: bash setup.sh
 # =============================================================================
 
 set -e
 
-# Colors
+# Цвета
 RED='\033[0;31m'
 GREEN='\033[0;32m'
 YELLOW='\033[1;33m'
 BLUE='\033[0;34m'
 PURPLE='\033[0;35m'
 CYAN='\033[0;36m'
-NC='\033[0m' # No Color
+NC='\033[0m' # Сброс цвета
 BOLD='\033[1m'
 
-# Emojis (safe for most terminals)
+# Эмодзи (безопасные для большинства терминалов)
 CHECK="[OK]"
 CROSS="[X]"
 WARN="[!]"
@@ -28,7 +28,7 @@ ARROW="-->"
 GEAR="[*]"
 
 # =============================================================================
-# Helper functions
+# Вспомогательные функции
 # =============================================================================
 
 print_banner() {
@@ -72,12 +72,12 @@ ask() {
 }
 
 # =============================================================================
-# Validation functions
+# Функции валидации
 # =============================================================================
 
 validate_telegram_token() {
     local token="$1"
-    # Telegram bot token format: 123456789:ABC-DEF1234ghIkl-zyx57W2v1u123ew11
+    # Формат токена Telegram-бота: 123456789:ABC-DEF1234ghIkl-zyx57W2v1u123ew11
     if [[ $token =~ ^[0-9]+:[A-Za-z0-9_-]+$ ]]; then
         return 0
     fi
@@ -86,7 +86,7 @@ validate_telegram_token() {
 
 validate_telegram_id() {
     local id="$1"
-    # Telegram ID is a positive integer
+    # Telegram ID - положительное целое число
     if [[ $id =~ ^[0-9]+$ ]] && [ "$id" -gt 0 ]; then
         return 0
     fi
@@ -95,7 +95,7 @@ validate_telegram_id() {
 
 validate_deepgram_key() {
     local key="$1"
-    # Deepgram key is alphanumeric, typically 40+ chars
+    # Ключ Deepgram — буквенно-цифровой, обычно 40+ символов
     if [[ $key =~ ^[A-Za-z0-9]+$ ]] && [ ${#key} -ge 20 ]; then
         return 0
     fi
@@ -104,7 +104,7 @@ validate_deepgram_key() {
 
 validate_todoist_key() {
     local key="$1"
-    # Todoist API token is alphanumeric, 40 chars
+    # API-токен Todoist — буквенно-цифровой, 40 символов
     if [[ $key =~ ^[A-Za-z0-9]+$ ]] && [ ${#key} -ge 30 ]; then
         return 0
     fi
@@ -112,7 +112,7 @@ validate_todoist_key() {
 }
 
 # =============================================================================
-# Check functions
+# Функции проверки
 # =============================================================================
 
 check_root() {
@@ -142,7 +142,7 @@ check_command() {
 }
 
 # =============================================================================
-# Installation functions
+# Функции установки
 # =============================================================================
 
 install_system_deps() {
@@ -186,10 +186,10 @@ install_uv() {
     info "Downloading and installing uv..."
     curl -LsSf https://astral.sh/uv/install.sh | sh
 
-    # Add to current session
+    # Добавляем в текущую сессию
     export PATH="$HOME/.local/bin:$PATH"
 
-    # Add to .bashrc if not already there
+    # Добавляем в .bashrc, если ещё нет
     if ! grep -q 'export PATH="$HOME/.local/bin:$PATH"' ~/.bashrc 2>/dev/null; then
         echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
     fi
@@ -232,7 +232,7 @@ install_claude_cli() {
 }
 
 # =============================================================================
-# Configuration functions
+# Функции конфигурации
 # =============================================================================
 
 clone_repository() {
@@ -276,7 +276,7 @@ clone_repository() {
     cd "$PROJECT_DIR"
     success "Repository cloned to $PROJECT_DIR"
 
-    # Save GitHub user for later
+    # Сохраняем GitHub-пользователя для дальнейшего использования
     echo "$GITHUB_USER" > .github_user
 }
 
@@ -354,19 +354,19 @@ create_env_file() {
     fi
 
     cat > "$ENV_FILE" << EOF
-# Telegram Bot API token from @BotFather
+# Токен Telegram Bot API от @BotFather
 TELEGRAM_BOT_TOKEN=$TELEGRAM_BOT_TOKEN
 
-# Deepgram API key for voice transcription
+# API-ключ Deepgram для транскрипции голоса
 DEEPGRAM_API_KEY=$DEEPGRAM_API_KEY
 
-# Todoist API key for task management
+# API-ключ Todoist для управления задачами
 TODOIST_API_KEY=$TODOIST_API_KEY
 
-# Path to Obsidian vault directory
+# Путь к директории Obsidian vault
 VAULT_PATH=./vault
 
-# JSON array of Telegram user IDs allowed to use the bot
+# JSON-массив Telegram ID пользователей с доступом к боту
 ALLOWED_USER_IDS=[$TELEGRAM_USER_ID]
 EOF
 
@@ -391,7 +391,7 @@ configure_systemd() {
     SERVICE_FILE="/etc/systemd/system/d-brain-bot.service"
     SERVICE_NAME="d-brain-bot"
 
-    # Generate service file content
+    # Генерируем содержимое файла сервиса
     SERVICE_CONTENT="[Unit]
 Description=d-brain Telegram Bot
 After=network.target
@@ -420,7 +420,7 @@ WantedBy=multi-user.target"
     info "Starting service..."
     sudo systemctl start "$SERVICE_NAME"
 
-    # Wait a moment for service to start
+    # Ждём немного, пока сервис запустится
     sleep 2
 
     success "Systemd service configured"
@@ -431,7 +431,7 @@ configure_git_remote() {
 
     cd "$PROJECT_DIR"
 
-    # Set git config
+    # Настраиваем git config
     git config user.name "Agent Second Brain Bot"
     git config user.email "bot@localhost"
 
@@ -472,7 +472,7 @@ configure_git_remote() {
 }
 
 # =============================================================================
-# Status and verification
+# Статус и проверка
 # =============================================================================
 
 check_status() {
@@ -483,42 +483,42 @@ check_status() {
 
     echo ""
 
-    # Check Python
+    # Проверяем Python
     if check_command python3.12; then
         success "Python 3.12: $(python3.12 --version)"
     else
         ERRORS+=("Python 3.12 not found")
     fi
 
-    # Check uv
+    # Проверяем uv
     if check_command uv || [ -f "$HOME/.local/bin/uv" ]; then
         success "uv: $($HOME/.local/bin/uv --version 2>/dev/null || uv --version)"
     else
         ERRORS+=("uv not found")
     fi
 
-    # Check Node.js
+    # Проверяем Node.js
     if check_command node; then
         success "Node.js: $(node --version)"
     else
         ERRORS+=("Node.js not found")
     fi
 
-    # Check Claude CLI
+    # Проверяем Claude CLI
     if check_command claude; then
         success "Claude CLI: installed"
     else
         WARNINGS+=("Claude CLI not found (needed for AI processing)")
     fi
 
-    # Check .env
+    # Проверяем .env
     if [ -f "$PROJECT_DIR/.env" ]; then
         success ".env file: exists"
     else
         ERRORS+=(".env file not found")
     fi
 
-    # Check systemd service
+    # Проверяем systemd-сервис
     if systemctl is-active --quiet d-brain-bot; then
         success "Bot service: running"
     else
@@ -528,7 +528,7 @@ check_status() {
 
     echo ""
 
-    # Summary
+    # Итог
     if [ ${#ERRORS[@]} -eq 0 ] && [ ${#WARNINGS[@]} -eq 0 ]; then
         echo -e "${GREEN}${BOLD}"
         echo "  ╔═══════════════════════════════════════════════════════════╗"
@@ -592,7 +592,7 @@ authorize_claude() {
 }
 
 # =============================================================================
-# Main script
+# Главный скрипт
 # =============================================================================
 
 main() {
@@ -615,14 +615,14 @@ main() {
         exit 0
     fi
 
-    # Installation
+    # Установка
     install_system_deps
     install_python
     install_uv
     install_nodejs
     install_claude_cli
 
-    # Configuration
+    # Конфигурация
     clone_repository
     collect_tokens
     create_env_file
@@ -631,11 +631,11 @@ main() {
     configure_git_remote
     authorize_claude
 
-    # Final check
+    # Финальная проверка
     check_status
 }
 
-# Run main if script is executed (not sourced)
+# Запускаем main, если скрипт выполняется (а не sourced)
 if [[ "${BASH_SOURCE[0]}" == "${0}" ]]; then
     main "$@"
 fi

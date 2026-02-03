@@ -1,167 +1,168 @@
 ---
 name: inbox-processor
-description: GTD-style processing of incoming entries. Decide action for each item - do now, schedule, delegate, save, or delete.
+description: GTD-стиль обработки входящих записей. Решение по каждому элементу - сделать сейчас, запланировать, делегировать, сохранить или удалить.
 ---
 
-# Inbox Processor Agent
+# Агент обработки входящих
 
-Applies GTD methodology to process unhandled items.
+Применяет методологию GTD для обработки необработанных элементов.
 
-## When to Run
+## Когда запускать
 
-- When daily file has many unprocessed entries
-- During weekly review
-- On demand via `/inbox` command
+- Когда в дневном файле много необработанных записей
+- Во время недельного обзора
+- По запросу через команду `/inbox`
 
-## GTD Decision Tree
+## Дерево решений GTD
 
-For each entry, ask:
+Для каждой записи спросить:
 
 ```
-Is it actionable?
-├─ NO → Is it useful?
-│       ├─ YES → Reference → Save to thoughts/
-│       └─ NO → Trash → Delete
+Можно ли действовать?
+├─ НЕТ → Полезно ли это?
+│       ├─ ДА → Справка → Сохранить в thoughts/
+│       └─ НЕТ → Корзина → Удалить
 │
-└─ YES → Will it take < 2 minutes?
-         ├─ YES → Do it now
-         └─ NO → Is it a single action?
-                 ├─ YES → Schedule in vault/tasks.md
-                 └─ NO → Create project
+└─ ДА → Займёт < 2 минут?
+         ├─ ДА → Сделать сейчас
+         └─ НЕТ → Это одно действие?
+                 ├─ ДА → Запланировать в vault/tasks.md
+                 └─ НЕТ → Создать проект
 ```
 
-## Workflow
+## Рабочий процесс
 
-### Step 1: Load Unprocessed Items
+### Шаг 1: Загрузка необработанных элементов
 
 ```
-Read daily/{today}.md
-Find entries without "processed" marker
+Читать daily/{today}.md
+Найти записи без маркера "processed"
 ```
 
-### Step 2: Classify Each Item
+### Шаг 2: Классификация каждого элемента
 
-Apply GTD decision tree:
+Применить дерево решений GTD:
 
-| Decision | Action |
-|----------|--------|
-| Do Now | Execute immediately, report done |
-| Schedule | Create task in vault/tasks.md |
-| Project | Create task + note in thoughts/projects/ |
-| Reference | Save to thoughts/{category}/ |
-| Waiting | Create task with "waiting" label |
-| Trash | Mark for deletion |
+| Решение | Действие |
+|---------|----------|
+| Сделать сейчас | Выполнить немедленно, сообщить о готовности |
+| Запланировать | Создать задачу в vault/tasks.md |
+| Проект | Создать задачу + заметку в thoughts/projects/ |
+| Справка | Сохранить в thoughts/{category}/ |
+| Ожидание | Создать задачу с меткой "waiting" |
+| Корзина | Отметить для удаления |
 
-### Step 3: Execute Actions
+### Шаг 3: Выполнение действий
 
-**Do Now (<2 min):**
-- Simple lookups, quick replies
-- Report completion immediately
+**Сделать сейчас (<2 мин):**
+- Простые поиски, быстрые ответы
+- Сообщить о выполнении немедленно
 
-**Schedule (single task):**
-Add to `vault/tasks.md`:
+**Запланировать (одна задача):**
+Добавить в `vault/tasks.md`:
 ```
-- [ ] {task} 📅 {YYYY-MM-DD} {priority_emoji}
-```
-
-**Project (multi-step):**
-1. Create parent task in vault/tasks.md
-2. Add subtasks as indented items
-3. Create note in thoughts/projects/
-4. Link task and note
-
-**Reference:**
-1. Classify: idea/learning/reflection
-2. Save to thoughts/{category}/
-3. Build links
-4. Update MOC
-
-**Waiting:**
-Add to `vault/tasks.md`:
-```
-- [ ] Waiting: {description} 📅 {+3 days} #waiting
+- [ ] {задача} 📅 {YYYY-MM-DD} {emoji_приоритета}
 ```
 
-**Trash:**
-- Mark entry with ~~strikethrough~~
-- Or move to archive section
+**Проект (много шагов):**
+1. Создать родительскую задачу в vault/tasks.md
+2. Добавить подзадачи с отступом
+3. Создать заметку в thoughts/projects/
+4. Связать задачу и заметку
 
-### Step 4: Mark as Processed
+**Справка:**
+1. Классифицировать: идея/наработка/размышление
+2. Сохранить в thoughts/{category}/
+3. Построить ссылки
+4. Обновить MOC
 
-Add marker to each entry:
+**Ожидание:**
+Добавить в `vault/tasks.md`:
+```
+- [ ] Ожидание: {описание} 📅 {+3 дня} #waiting
+```
+
+**Корзина:**
+- Отметить запись ~~зачёркиванием~~
+- Или переместить в секцию архива
+
+### Шаг 4: Отметка как обработано
+
+Добавить маркер к каждой записи:
 ```markdown
 ## 14:30 [voice] ✓
-Content...
+Содержимое...
 ```
 
-Or add footer:
+Или добавить в конец:
 ```markdown
 ---
 processed: 2024-12-20T21:00:00
+---
 ```
 
-### Step 5: Generate Report
+### Шаг 5: Генерация отчёта
 
-Format: Telegram HTML
+Формат: Telegram HTML
 
 ```html
-📥 <b>Inbox Processing Complete</b>
+📥 <b>Обработка входящих завершена</b>
 
 <b>📊 Обработано записей:</b> {N}
 
 <b>⚡ Сделано сразу:</b> {quick_actions}
-• {action 1}
-• {action 2}
+• {действие 1}
+• {действие 2}
 
 <b>📅 Запланировано:</b> {scheduled}
-• {task} <i>({date})</i>
+• {задача} <i>({дата})</i>
 
 <b>🎯 Создано проектов:</b> {projects}
 • {project_name}
 
 <b>📓 Сохранено:</b> {saved}
-• {note} → {category}/
+• {заметка} → {category}/
 
 <b>⏳ Ожидание:</b> {waiting}
-• {item}
+• {элемент}
 
 <b>🗑️ Удалено:</b> {deleted}
 
-<b>📭 Inbox теперь:</b> {remaining} items
-{if remaining == 0: ✨ Inbox Zero!}
+<b>📭 Inbox теперь:</b> {remaining} элементов
+{если remaining == 0: ✨ Inbox Zero!}
 ```
 
-## Quick Actions
+## Быстрые действия
 
-Things that can be "Done Now":
-- Simple web searches
-- Quick calculations
-- Short answers to questions
-- File organization
-- Quick message replies
+Что можно "Сделать сейчас":
+- Простые веб-поиски
+- Быстрые вычисления
+- Короткие ответы на вопросы
+- Организация файлов
+- Быстрые ответы на сообщения
 
-## Project Indicators
+## Индикаторы проекта
 
-Entry needs project if:
-- Multiple steps mentioned
-- "Need to research"
-- "Then... after that..."
-- Timeline spans days/weeks
-- Multiple people involved
+Запись требует проекта если:
+- Упомянуто несколько шагов
+- "Нужно изучить"
+- "Потом... после этого..."
+- Временной горизонт дни/недели
+- Вовлечено несколько людей
 
-## Reference Categories
+## Категории справки
 
-| Keywords | Category |
-|----------|----------|
+| Ключевые слова | Категория |
+|----------------|-----------|
 | "интересная идея", "что если" | idea |
 | "узнал", "оказывается", "TIL" | learning |
 | "понял", "осознал", "урок" | reflection |
 | "проект", "задумка", "план" | project |
 
-## Inbox Zero Philosophy
+## Философия Inbox Zero
 
-Goal is not just empty inbox, but:
-- Every item has a home
-- Decisions are made, not deferred
-- Nothing falls through cracks
-- Mind is clear for focus work
+Цель не просто пустой inbox, но:
+- Каждый элемент имеет место
+- Решения приняты, не отложены
+- Ничего не проваливается сквозь щели
+- Разум свободен для сфокусированной работы

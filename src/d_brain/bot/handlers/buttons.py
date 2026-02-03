@@ -1,4 +1,4 @@
-"""Button handlers for reply keyboard."""
+"""Обработчики кнопок reply-клавиатуры."""
 
 from aiogram import F, Router
 from aiogram.fsm.context import FSMContext
@@ -11,7 +11,7 @@ router = Router(name="buttons")
 
 @router.message(F.text == "📊 Статус")
 async def btn_status(message: Message) -> None:
-    """Handle Status button."""
+    """Обработка кнопки Статус."""
     from d_brain.bot.handlers.commands import cmd_status
 
     await cmd_status(message)
@@ -19,7 +19,7 @@ async def btn_status(message: Message) -> None:
 
 @router.message(F.text == "⚙️ Обработать")
 async def btn_process(message: Message) -> None:
-    """Handle Process button."""
+    """Обработка кнопки Обработать."""
     from d_brain.bot.handlers.process import cmd_process
 
     await cmd_process(message)
@@ -27,7 +27,7 @@ async def btn_process(message: Message) -> None:
 
 @router.message(F.text == "📅 Неделя")
 async def btn_weekly(message: Message) -> None:
-    """Handle Weekly button."""
+    """Обработка кнопки Неделя."""
     from d_brain.bot.handlers.weekly import cmd_weekly
 
     await cmd_weekly(message)
@@ -35,7 +35,7 @@ async def btn_weekly(message: Message) -> None:
 
 @router.message(F.text == "✨ Запрос")
 async def btn_do(message: Message, state: FSMContext) -> None:
-    """Handle Do button - set state and wait for input."""
+    """Обработка кнопки Запрос - установить состояние и ждать ввода."""
     await state.set_state(DoCommandState.waiting_for_input)
     await message.answer(
         "🎯 <b>Что сделать?</b>\n\n"
@@ -45,7 +45,7 @@ async def btn_do(message: Message, state: FSMContext) -> None:
 
 @router.message(F.text == "❓ Помощь")
 async def btn_help(message: Message) -> None:
-    """Handle Help button."""
+    """Обработка кнопки Помощь."""
     from d_brain.bot.handlers.commands import cmd_help
 
     await cmd_help(message)

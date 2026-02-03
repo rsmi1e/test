@@ -5,104 +5,104 @@ period: 2025-2027
 updated: YYYY-MM-DD
 ---
 
-# Vision 2025-2027
+# Видение 2025-2027
 
-## Life Mission
+## Жизненная миссия
 
-<!-- Your life direction in one sentence -->
-<!-- Example: "Build meaningful technology while maintaining balance across health, relationships, and personal growth." -->
-
----
-
-## Life Areas
-
-### Career & Business
-
-**3-Year Vision:**
-<!-- Where do you want to be professionally in 3 years? -->
-
-**Key Milestones:**
-- [ ] Milestone 1
-- [ ] Milestone 2
-- [ ] Milestone 3
+<!-- Ваше жизненное направление в одном предложении -->
+<!-- Пример: "Создавать значимые технологии, поддерживая баланс между здоровьем, отношениями и личным развитием." -->
 
 ---
 
-### Health & Energy
+## Жизненные области
 
-**3-Year Vision:**
-<!-- What does your ideal health look like? -->
+### Карьера и бизнес
 
-**Key Milestones:**
-- [ ] Milestone 1
-- [ ] Milestone 2
-- [ ] Milestone 3
+**Видение на 3 года:**
+<!-- Где вы хотите быть профессионально через 3 года? -->
 
----
-
-### Relationships & Family
-
-**3-Year Vision:**
-<!-- How do you want your relationships to evolve? -->
-
-**Key Milestones:**
-- [ ] Milestone 1
-- [ ] Milestone 2
-- [ ] Milestone 3
+**Ключевые вехи:**
+- [ ] Веха 1
+- [ ] Веха 2
+- [ ] Веха 3
 
 ---
 
-### Personal Growth
+### Здоровье и энергия
 
-**3-Year Vision:**
-<!-- What skills, habits, or mindset changes do you want? -->
+**Видение на 3 года:**
+<!-- Как выглядит ваше идеальное здоровье? -->
 
-**Key Milestones:**
-- [ ] Milestone 1
-- [ ] Milestone 2
-- [ ] Milestone 3
-
----
-
-### Financial
-
-**3-Year Vision:**
-<!-- What does financial security look like for you? -->
-
-**Key Milestones:**
-- [ ] Milestone 1
-- [ ] Milestone 2
-- [ ] Milestone 3
+**Ключевые вехи:**
+- [ ] Веха 1
+- [ ] Веха 2
+- [ ] Веха 3
 
 ---
 
-### Creativity & Joy
+### Отношения и семья
 
-**3-Year Vision:**
-<!-- What brings you joy? How will you nurture it? -->
+**Видение на 3 года:**
+<!-- Как вы хотите, чтобы развивались ваши отношения? -->
 
-**Key Milestones:**
-- [ ] Milestone 1
-- [ ] Milestone 2
-- [ ] Milestone 3
-
----
-
-## Quarterly Review Questions
-
-1. Which goals still align with my values?
-2. What has changed that affects these goals?
-3. What am I willing to sacrifice to achieve these?
-4. Who can help me?
+**Ключевые вехи:**
+- [ ] Веха 1
+- [ ] Веха 2
+- [ ] Веха 3
 
 ---
 
-## Links
+### Личностный рост
 
-- [[1-yearly-2025]] - This year's goals
-- [[2-monthly]] - Current month focus
-- [[3-weekly]] - This week's plan
+**Видение на 3 года:**
+<!-- Какие навыки, привычки или изменения мышления вы хотите? -->
+
+**Ключевые вехи:**
+- [ ] Веха 1
+- [ ] Веха 2
+- [ ] Веха 3
 
 ---
 
-*Next Review: Q1 2025*
+### Финансы
+
+**Видение на 3 года:**
+<!-- Как выглядит для вас финансовая безопасность? -->
+
+**Ключевые вехи:**
+- [ ] Веха 1
+- [ ] Веха 2
+- [ ] Веха 3
+
+---
+
+### Творчество и радость
+
+**Видение на 3 года:**
+<!-- Что приносит вам радость? Как вы будете это развивать? -->
+
+**Ключевые вехи:**
+- [ ] Веха 1
+- [ ] Веха 2
+- [ ] Веха 3
+
+---
+
+## Вопросы для квартального обзора
+
+1. Какие цели всё ещё соответствуют моим ценностям?
+2. Что изменилось, что влияет на эти цели?
+3. Чем я готов пожертвовать ради их достижения?
+4. Кто может мне помочь?
+
+---
+
+## Ссылки
+
+- [[1-yearly-2025]] - Цели этого года
+- [[2-monthly]] - Фокус текущего месяца
+- [[3-weekly]] - План этой недели
+
+---
+
+*Следующий обзор: Q1 2025*

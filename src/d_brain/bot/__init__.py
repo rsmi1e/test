@@ -1,1 +1,1 @@
-"""Telegram bot module."""
+"""Модуль Telegram-бота."""

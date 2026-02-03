@@ -1,4 +1,4 @@
-"""Application configuration using Pydantic Settings."""
+"""Конфигурация приложения с использованием Pydantic Settings."""
 
 from pathlib import Path
 
@@ -7,7 +7,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
-    """Application settings loaded from environment variables."""
+    """Настройки приложения, загружаемые из переменных окружения."""
 
     model_config = SettingsConfigDict(
         env_file=".env",
@@ -15,37 +15,37 @@ class Settings(BaseSettings):
         extra="ignore",
     )
 
-    telegram_bot_token: str = Field(description="Telegram Bot API token")
-    deepgram_api_key: str = Field(default="", description="Deepgram API key for transcription (optional)")
+    telegram_bot_token: str = Field(description="Токен Telegram Bot API")
+    deepgram_api_key: str = Field(default="", description="API-ключ Deepgram для транскрипции (опционально)")
     vault_path: Path = Field(
         default=Path("./vault"),
-        description="Path to Obsidian vault directory",
+        description="Путь к директории Obsidian vault",
     )
     allowed_user_ids: list[int] = Field(
         default_factory=list,
-        description="List of Telegram user IDs allowed to use the bot",
+        description="Список ID пользователей Telegram с доступом к боту",
     )
     allow_all_users: bool = Field(
         default=False,
-        description="Whether to allow access to all users (security risk!)",
+        description="Разрешить доступ всем пользователям (риск безопасности!)",
     )
 
     @property
     def daily_path(self) -> Path:
-        """Path to daily notes directory."""
+        """Путь к директории ежедневных заметок."""
         return self.vault_path / "daily"
 
     @property
     def attachments_path(self) -> Path:
-        """Path to attachments directory."""
+        """Путь к директории вложений."""
         return self.vault_path / "attachments"
 
     @property
     def thoughts_path(self) -> Path:
-        """Path to thoughts directory."""
+        """Путь к директории мыслей."""
         return self.vault_path / "thoughts"
 
 
 def get_settings() -> Settings:
-    """Get application settings instance."""
+    """Получить экземпляр настроек приложения."""
     return Settings()

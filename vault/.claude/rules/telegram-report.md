@@ -2,49 +2,49 @@
 paths: "**/REPORT*.md"
 ---
 
-# Telegram Report Formatting
+# Форматирование отчётов для Telegram
 
-Rules for generating HTML reports for Telegram.
+Правила генерации HTML-отчётов для Telegram.
 
-## CRITICAL: Output Format
+## КРИТИЧНО: Формат вывода
 
-**Return RAW HTML only. No markdown wrappers.**
+**Возвращать ТОЛЬКО сырой HTML. Без markdown-обёрток.**
 
-WRONG:
+НЕПРАВИЛЬНО:
 ```html
-<b>Title</b>
+<b>Заголовок</b>
 ```
 
-CORRECT:
-<b>Title</b>
+ПРАВИЛЬНО:
+<b>Заголовок</b>
 
-The output goes directly to Telegram `parse_mode=HTML`. Any markdown syntax will break parsing.
+Вывод идёт напрямую в Telegram с `parse_mode=HTML`. Любой markdown-синтаксис сломает парсинг.
 
-## Allowed Tags
+## Разрешённые теги
 
-- `<b>` or `<strong>` — bold (section headers)
-- `<i>` or `<em>` — italic (metadata, clarifications)
-- `<code>` — inline code (commands, paths)
-- `<pre>` — code blocks (rarely needed)
-- `<s>`, `<strike>`, `<del>` — strikethrough
-- `<u>` — underline
-- `<a href="url">text</a>` — links
+- `<b>` или `<strong>` — жирный (заголовки разделов)
+- `<i>` или `<em>` — курсив (метаданные, уточнения)
+- `<code>` — моноширинный код (команды, пути)
+- `<pre>` — блоки кода (редко нужны)
+- `<s>`, `<strike>`, `<del>` — зачёркнутый
+- `<u>` — подчёркнутый
+- `<a href="url">текст</a>` — ссылки
 
-## FORBIDDEN
+## ЗАПРЕЩЕНО
 
-- Markdown syntax: `**`, `##`, `-`, `*`, backticks
-- Markdown code blocks: triple backticks
-- Tables (not supported by Telegram)
-- Unsupported tags: `<div>`, `<span>`, `<br>`, `<p>`, `<table>`
-- Unescaped `<` and `>` in text (use `&lt;` `&gt;`)
-- Nested same tags: `<b><b>text</b></b>`
+- Markdown-синтаксис: `**`, `##`, `-`, `*`, обратные кавычки
+- Markdown-блоки кода: тройные обратные кавычки
+- Таблицы (не поддерживаются Telegram)
+- Неподдерживаемые теги: `<div>`, `<span>`, `<br>`, `<p>`, `<table>`
+- Неэкранированные `<` и `>` в тексте (использовать `&lt;` `&gt;`)
+- Вложенные одинаковые теги: `<b><b>текст</b></b>`
 
-## Report Template
+## Шаблон отчёта
 
 📊 <b>Обработка за {DATE}</b>
 
 <b>🎯 Текущий фокус:</b>
-{ONE_BIG_THING from goals/3-weekly.md}
+{ONE_BIG_THING из goals/3-weekly.md}
 
 <b>📓 Сохранено мыслей:</b> {N}
 • {emoji} {title} → {category}/
@@ -73,40 +73,40 @@ The output goes directly to Telegram `parse_mode=HTML`. Any markdown syntax will
 ---
 <i>Обработано за {time}</i>
 
-## Section Emojis
+## Эмодзи разделов
 
-📊 Title
-🎯 Focus
-📓 Thoughts saved
-✅ Tasks created
-📅 Week load
-⚠️ Attention needed
-🔗 New links
-⚡ Priorities
-📈 Goal progress
+📊 Заголовок
+🎯 Фокус
+📓 Сохранённые мысли
+✅ Созданные задачи
+📅 Загрузка недели
+⚠️ Требует внимания
+🔗 Новые связи
+⚡ Приоритеты
+📈 Прогресс по целям
 
-## Category Emojis (Thoughts)
+## Эмодзи категорий (мысли)
 
-💡 idea
-🪞 reflection
-🎯 project
-📚 learning
+💡 idea (идея)
+🪞 reflection (размышление)
+🎯 project (проект)
+📚 learning (наработка)
 
-## Priority Format
+## Формат приоритетов
 
-p1 → <i>(p1, urgent)</i>
-p2 → <i>(p2, {date})</i>
-p3 → <i>(p3, {date})</i>
-p4 → <i>(no priority)</i>
+p1 → <i>(p1, срочно)</i>
+p2 → <i>(p2, {дата})</i>
+p3 → <i>(p3, {дата})</i>
+p4 → <i>(без приоритета)</i>
 
-## Progress Emojis
+## Эмодзи прогресса
 
 🔴 0-25%
 🟡 26-50%
 🟢 51-75%
 ✅ 76-100%
 
-## Error Report
+## Отчёт об ошибке
 
 ❌ <b>Ошибка обработки</b>
 
@@ -116,7 +116,7 @@ p4 → <i>(no priority)</i>
 
 <i>Попробуйте /process снова или проверьте логи</i>
 
-## Empty Report
+## Пустой отчёт
 
 📭 <b>Нет записей для обработки</b>
 
@@ -124,13 +124,13 @@ p4 → <i>(no priority)</i>
 
 <i>Добавьте голосовые сообщения или текст в течение дня</i>
 
-## Validation Rules
+## Правила валидации
 
-Before sending report:
-1. All tags are properly closed
-2. No raw < or > in text
-3. No markdown syntax anywhere
-4. No tables
-5. Total length under 4096 characters
+Перед отправкой отчёта:
+1. Все теги правильно закрыты
+2. Нет сырых < или > в тексте
+3. Нет markdown-синтаксиса нигде
+4. Нет таблиц
+5. Общая длина менее 4096 символов
 
-If over 4096 chars, truncate "Новые связи" section first.
+Если более 4096 символов, сначала сокращать раздел "Новые связи".

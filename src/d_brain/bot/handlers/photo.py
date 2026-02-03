@@ -1,4 +1,4 @@
-"""Photo message handler."""
+"""Обработчик фото-сообщений."""
 
 import logging
 from datetime import datetime
@@ -15,14 +15,14 @@ logger = logging.getLogger(__name__)
 
 @router.message(lambda m: m.photo is not None)
 async def handle_photo(message: Message, bot: Bot) -> None:
-    """Handle photo messages."""
+    """Обработка фото-сообщений."""
     if not message.photo or not message.from_user:
         return
 
     settings = get_settings()
     storage = VaultStorage(settings.vault_path)
 
-    # Get largest photo
+    # Получаем фото максимального размера
     photo = message.photo[-1]
 
     try:
@@ -39,12 +39,12 @@ async def handle_photo(message: Message, bot: Bot) -> None:
         timestamp = datetime.fromtimestamp(message.date.timestamp())
         photo_bytes = file_bytes.read()
 
-        # Determine extension from file path
+        # Определяем расширение из пути файла
         extension = "jpg"
         if file.file_path and "." in file.file_path:
             extension = file.file_path.rsplit(".", 1)[-1]
 
-        # Save photo and get relative path
+        # Сохраняем фото и получаем относительный путь
         relative_path = storage.save_attachment(
             photo_bytes,
             timestamp.date(),
@@ -52,7 +52,7 @@ async def handle_photo(message: Message, bot: Bot) -> None:
             extension,
         )
 
-        # Create content with Obsidian embed
+        # Создаём контент с Obsidian-встраиванием
         content = f"![[{relative_path}]]"
         if message.caption:
             content += f"\n\n{message.caption}"

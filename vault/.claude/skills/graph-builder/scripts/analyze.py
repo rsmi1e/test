@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-Graph Analyzer for Obsidian Vault
+Анализатор графа для Obsidian Vault
 
-Analyzes wiki-link structure and generates statistics.
-Run with: uv run analyze.py [vault_path]
+Анализирует структуру wiki-ссылок и генерирует статистику.
+Запуск: uv run analyze.py [vault_path]
 """
 
 import re
@@ -13,32 +13,32 @@ from pathlib import Path
 
 
 def extract_links(content: str) -> list[str]:
-    """Extract [[wiki-links]] from content."""
+    """Извлечь [[wiki-ссылки]] из содержимого."""
     pattern = r'\[\[([^\]|]+)(?:\|[^\]]+)?\]\]'
     return re.findall(pattern, content)
 
 
 def get_note_title(path: Path) -> str:
-    """Get note title from filename."""
+    """Получить название заметки из имени файла."""
     return path.stem
 
 
 def analyze_vault(vault_path: Path) -> dict:
-    """Analyze vault link structure."""
+    """Проанализировать структуру ссылок vault."""
     notes: dict[str, dict] = {}
-    links_from: dict[str, set] = defaultdict(set)  # note -> set of linked notes
-    links_to: dict[str, set] = defaultdict(set)    # note -> set of notes linking to it
+    links_from: dict[str, set] = defaultdict(set)  # заметка -> набор связанных заметок
+    links_to: dict[str, set] = defaultdict(set)    # заметка -> набор заметок, ссылающихся на неё
 
-    # Collect all markdown files
+    # Собираем все markdown-файлы
     md_files = list(vault_path.rglob("*.md"))
 
-    # Skip hidden directories and .claude
+    # Пропускаем скрытые директории и .claude
     md_files = [
         f for f in md_files
         if not any(part.startswith('.') for part in f.relative_to(vault_path).parts)
     ]
 
-    # Build note index
+    # Строим индекс заметок
     for md_file in md_files:
         rel_path = md_file.relative_to(vault_path)
         title = get_note_title(md_file)
@@ -50,19 +50,19 @@ def analyze_vault(vault_path: Path) -> dict:
             "size": md_file.stat().st_size,
         }
 
-    # Analyze links
+    # Анализируем ссылки
     for md_file in md_files:
         title = get_note_title(md_file)
         content = md_file.read_text(encoding="utf-8", errors="ignore")
 
         for link in extract_links(content):
-            # Handle links with paths like [[folder/note]]
+            # Обрабатываем ссылки с путями типа [[folder/note]]
             link_title = link.split("/")[-1] if "/" in link else link
 
             links_from[title].add(link_title)
             links_to[link_title].add(title)
 
-    # Calculate statistics
+    # Вычисляем статистику
     orphans = []
     for title, info in notes.items():
         incoming = len(links_to.get(title, set()))
@@ -71,13 +71,13 @@ def analyze_vault(vault_path: Path) -> dict:
         info["outgoing"] = outgoing
         info["total_links"] = incoming + outgoing
 
-        # Orphan: no incoming AND no outgoing links
-        # Exclude MOC and root-level files from orphan detection
+        # Сирота: нет входящих И нет исходящих ссылок
+        # Исключаем MOC и файлы корневого уровня из определения сирот
         if incoming == 0 and outgoing == 0:
             if info["domain"] not in ("MOC", "root"):
                 orphans.append(title)
 
-    # Domain statistics
+    # Статистика по доменам
     domain_stats: dict[str, dict] = defaultdict(lambda: {"count": 0, "links": 0})
     for title, info in notes.items():
         domain = info["domain"]
@@ -89,7 +89,7 @@ def analyze_vault(vault_path: Path) -> dict:
         if count > 0:
             domain_stats[domain]["avg_links"] = domain_stats[domain]["links"] / count
 
-    # Most connected notes
+    # Самые связанные заметки
     most_connected = sorted(
         notes.items(),
         key=lambda x: x[1]["total_links"],
@@ -110,7 +110,7 @@ def analyze_vault(vault_path: Path) -> dict:
 
 
 def format_report(stats: dict) -> str:
-    """Format analysis as readable report."""
+    """Форматировать анализ как читаемый отчёт."""
     lines = [
         "# Vault Graph Analysis",
         "",
@@ -130,7 +130,7 @@ def format_report(stats: dict) -> str:
             lines.append(f"- [[{title}]] ({count} links)")
         lines.append("")
 
-    # Domain stats
+    # Статистика доменов
     lines.append("## Domain Statistics")
     lines.append("")
     lines.append("| Domain | Notes | Avg Links |")
@@ -140,7 +140,7 @@ def format_report(stats: dict) -> str:
         lines.append(f"| {domain}/ | {data['count']} | {avg:.1f} |")
     lines.append("")
 
-    # Orphans
+    # Сироты
     if stats["orphans"]:
         lines.append("## Orphan Notes (need links)")
         lines.append("")
@@ -155,7 +155,7 @@ def format_report(stats: dict) -> str:
 
 
 def format_html(stats: dict) -> str:
-    """Format analysis as Telegram HTML."""
+    """Форматировать анализ как Telegram HTML."""
     orphan_count = stats["orphan_count"]
     orphan_emoji = "⚠️" if orphan_count > 10 else "✅"
 
@@ -168,21 +168,21 @@ def format_html(stats: dict) -> str:
         "",
     ]
 
-    # Most connected
+    # Самые связанные
     if stats["most_connected"]:
-        lines.append("<b>🏆 Most connected:</b>")
+        lines.append("<b>🏆 Самые связанные:</b>")
         for title, count in stats["most_connected"][:3]:
             lines.append(f"• [[{title}]] ({count})")
         lines.append("")
 
-    # Weakest domain
+    # Слабейший домен
     weakest = min(
         stats["domain_stats"].items(),
         key=lambda x: x[1].get("avg_links", 0)
     )
     lines.append(f"<b>⚡ Weakest domain:</b> {weakest[0]}/ (avg {weakest[1].get('avg_links', 0):.1f} links)")
 
-    # Orphan preview
+    # Превью сирот
     if stats["orphans"]:
         lines.append("")
         lines.append("<b>📋 Sample orphans:</b>")
@@ -196,7 +196,7 @@ def main():
     if len(sys.argv) > 1:
         vault_path = Path(sys.argv[1])
     else:
-        # Default: assume script is in vault/.claude/skills/graph-builder/scripts/
+        # По умолчанию: предполагаем, что скрипт в vault/.claude/skills/graph-builder/scripts/
         vault_path = Path(__file__).parent.parent.parent.parent.parent
 
     if not vault_path.exists():
@@ -205,7 +205,7 @@ def main():
 
     stats = analyze_vault(vault_path)
 
-    # Output format based on args
+    # Формат вывода на основе аргументов
     if "--html" in sys.argv:
         print(format_html(stats))
     elif "--json" in sys.argv:

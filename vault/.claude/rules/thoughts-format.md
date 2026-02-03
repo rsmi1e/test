@@ -2,61 +2,61 @@
 paths: "thoughts/**/*.md"
 ---
 
-# Thoughts Format
+# Формат заметок-мыслей
 
-Rules for notes in `thoughts/` folder and its subfolders.
+Правила для заметок в папке `thoughts/` и её подпапках.
 
-## Folder Structure
+## Структура папок
 
 ```
 thoughts/
-├── ideas/       # Creative ideas, concepts
-├── reflections/ # Personal reflections, lessons
-├── projects/    # Project-related notes
-└── learnings/   # Knowledge, discoveries
+├── ideas/       # Творческие идеи, концепции
+├── reflections/ # Личные размышления, уроки
+├── projects/    # Заметки по проектам
+└── learnings/   # Знания, открытия
 ```
 
-## File Naming
+## Именование файлов
 
-- Format: `YYYY-MM-DD-slug.md`
-- Slug: lowercase, hyphens, descriptive
-- Example: `2024-12-20-voice-agent-architecture.md`
+- Формат: `YYYY-MM-DD-slug.md`
+- Slug: строчные буквы, дефисы, описательный
+- Пример: `2024-12-20-voice-agent-architecture.md`
 
-## Frontmatter (Required)
+## Frontmatter (обязательно)
 
 ```yaml
 ---
 date: 2024-12-20
 type: idea | reflection | project | learning
-tags: [relevant, tags]
+tags: [релевантные, теги]
 source: daily/2024-12-20.md
 related: []
 ---
 ```
 
-## Content Structure
+## Структура содержимого
 
 ```markdown
-# Title
+# Заголовок
 
-## Summary
-One paragraph summary of the key insight.
+## Резюме
+Один абзац с ключевым инсайтом.
 
-## Details
-Full content of the thought.
+## Детали
+Полное содержание мысли.
 
-## Action Items
-- [ ] Any tasks that emerged
-- [ ] Follow-up actions
+## Действия
+- [ ] Задачи, которые возникли
+- [ ] Последующие действия
 
-## Related
-- [[Link to related note]]
-- [[goals/1-yearly-2025#Section]]
+## Связанное
+- [[Ссылка на связанную заметку]]
+- [[goals/1-yearly-2025#Раздел]]
 ```
 
-## Tags Convention
+## Конвенция тегов
 
-Use hierarchical tags:
+Используйте иерархические теги:
 
 ```
 #type/idea
@@ -67,43 +67,43 @@ Use hierarchical tags:
 #status/active
 ```
 
-## Wiki-Links
+## Wiki-ссылки
 
-When saving a thought:
+При сохранении мысли:
 
-1. **Search for related notes** in thoughts/
-2. **Check MOC indexes** for topic clusters
-3. **Link to relevant goals** in goals/
-4. **Add backlinks** to source daily note
+1. **Поиск связанных заметок** в thoughts/
+2. **Проверка MOC-индексов** на тематические кластеры
+3. **Связь с релевантными целями** в goals/
+4. **Добавление обратных ссылок** на исходную дневную заметку
 
-Example:
+Пример:
 ```markdown
-Extracted from [[daily/2024-12-20]].
-Related to [[Voice Agents]] and [[goals/1-yearly-2025#AI Development]].
+Извлечено из [[daily/2024-12-20]].
+Связано с [[Voice Agents]] и [[goals/1-yearly-2025#AI Development]].
 ```
 
-## Category Guidelines
+## Рекомендации по категориям
 
 ### ideas/
-- Novel concepts, inventions
-- Business ideas
-- Creative solutions
-- "What if..." thoughts
+- Новые концепции, изобретения
+- Бизнес-идеи
+- Творческие решения
+- Мысли "А что если..."
 
 ### reflections/
-- Personal insights
-- Lessons learned
-- Emotional processing
-- Gratitude, wins
+- Личные инсайты
+- Усвоенные уроки
+- Эмоциональная обработка
+- Благодарность, победы
 
 ### projects/
-- Project-specific notes
-- Meeting notes
-- Status updates
-- Decisions made
+- Заметки по проектам
+- Заметки со встреч
+- Обновления статуса
+- Принятые решения
 
 ### learnings/
-- New knowledge
-- Book/article insights
-- Technical discoveries
-- "TIL" moments
+- Новые знания
+- Инсайты из книг/статей
+- Технические открытия
+- Моменты "TIL" (сегодня узнал)

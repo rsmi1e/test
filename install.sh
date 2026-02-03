@@ -1,23 +1,23 @@
 #!/bin/bash
-# Agent Second Brain — One-command installer
-# Works on Mac and Windows WSL
+# Agent Second Brain — Установщик одной командой
+# Работает на Mac и Windows WSL
 # https://github.com/smixs/agent-second-brain
 
 set -e
 
-# Colors
+# Цвета
 RED='\033[0;31m'
 GREEN='\033[0;32m'
 YELLOW='\033[1;33m'
 BLUE='\033[0;34m'
-NC='\033[0m' # No Color
+NC='\033[0m' # Сброс цвета
 
-# Config
+# Конфигурация
 REPO_URL="https://github.com/smixs/agent-second-brain.git"
 INSTALL_DIR="$HOME/agent-second-brain"
 
 #######################################
-# Print colored message
+# Вывод цветных сообщений
 #######################################
 info() { echo -e "${BLUE}ℹ${NC} $1"; }
 success() { echo -e "${GREEN}✓${NC} $1"; }
@@ -25,7 +25,7 @@ warn() { echo -e "${YELLOW}⚠${NC} $1"; }
 error() { echo -e "${RED}✗${NC} $1"; exit 1; }
 
 #######################################
-# Detect OS
+# Определение ОС
 #######################################
 detect_os() {
     if [[ "$OSTYPE" == "darwin"* ]]; then
@@ -43,14 +43,14 @@ detect_os() {
 }
 
 #######################################
-# Check if command exists
+# Проверка наличия команды
 #######################################
 has_command() {
     command -v "$1" &> /dev/null
 }
 
 #######################################
-# Install Homebrew (Mac only)
+# Установка Homebrew (только Mac)
 #######################################
 install_homebrew() {
     if [[ "$OS" != "mac" ]]; then return; fi
@@ -61,7 +61,7 @@ install_homebrew() {
         info "Installing Homebrew..."
         /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 
-        # Add to PATH for current session
+        # Добавляем в PATH для текущей сессии
         if [[ -f /opt/homebrew/bin/brew ]]; then
             eval "$(/opt/homebrew/bin/brew shellenv)"
         elif [[ -f /usr/local/bin/brew ]]; then
@@ -73,27 +73,27 @@ install_homebrew() {
 }
 
 #######################################
-# Install dependencies
+# Установка зависимостей
 #######################################
 install_dependencies() {
     info "Installing dependencies..."
 
     if [[ "$OS" == "mac" ]]; then
-        # Node.js
+        # Устанавливаем Node.js
         if ! has_command node; then
             info "Installing Node.js..."
             brew install node
         fi
         success "Node.js $(node --version)"
 
-        # Python 3.12
+        # Устанавливаем Python 3.12
         if ! has_command python3.12; then
             info "Installing Python 3.12..."
             brew install python@3.12
         fi
         success "Python $(python3.12 --version)"
 
-        # Git
+        # Устанавливаем Git
         if ! has_command git; then
             info "Installing Git..."
             brew install git
@@ -104,7 +104,7 @@ install_dependencies() {
         info "Updating apt packages..."
         sudo apt update && sudo apt upgrade -y
 
-        # Node.js 20
+        # Устанавливаем Node.js 20
         if ! has_command node; then
             info "Installing Node.js..."
             curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
@@ -112,7 +112,7 @@ install_dependencies() {
         fi
         success "Node.js $(node --version)"
 
-        # Python 3.12
+        # Устанавливаем Python 3.12
         if ! has_command python3.12; then
             info "Installing Python 3.12..."
             sudo apt install -y software-properties-common
@@ -122,7 +122,7 @@ install_dependencies() {
         fi
         success "Python $(python3.12 --version)"
 
-        # Git
+        # Устанавливаем Git
         if ! has_command git; then
             info "Installing Git..."
             sudo apt install -y git curl wget
@@ -132,7 +132,7 @@ install_dependencies() {
 }
 
 #######################################
-# Install uv (Python package manager)
+# Установка uv (менеджер пакетов Python)
 #######################################
 install_uv() {
     if has_command uv; then
@@ -141,7 +141,7 @@ install_uv() {
         info "Installing uv..."
         curl -LsSf https://astral.sh/uv/install.sh | sh
 
-        # Add to PATH for current session
+        # Добавляем в PATH для текущей сессии
         export PATH="$HOME/.local/bin:$PATH"
 
         success "uv installed: $(uv --version)"
@@ -149,7 +149,7 @@ install_uv() {
 }
 
 #######################################
-# Install Claude Code CLI
+# Установка Claude Code CLI
 #######################################
 install_claude() {
     if has_command claude; then
@@ -162,7 +162,7 @@ install_claude() {
 }
 
 #######################################
-# Clone repository
+# Клонирование репозитория
 #######################################
 clone_repo() {
     if [[ -d "$INSTALL_DIR" ]]; then
@@ -182,7 +182,7 @@ clone_repo() {
 }
 
 #######################################
-# Prompt for token
+# Запрос токена
 #######################################
 prompt_token() {
     local name="$1"
@@ -214,7 +214,7 @@ prompt_token() {
 }
 
 #######################################
-# Collect tokens interactively
+# Интерактивный сбор токенов
 #######################################
 collect_tokens() {
     echo
@@ -224,7 +224,7 @@ collect_tokens() {
     echo
     echo "You'll need to provide 4 tokens. Instructions for each below."
 
-    # Telegram Bot Token
+    # Токен Telegram-бота
     prompt_token \
         "1/4: Telegram Bot Token" \
         "Create a bot via @BotFather in Telegram:
@@ -235,7 +235,7 @@ collect_tokens() {
         "https://t.me/BotFather" \
         "TELEGRAM_BOT_TOKEN"
 
-    # Telegram User ID
+    # Telegram ID пользователя
     prompt_token \
         "2/4: Your Telegram User ID" \
         "Get your ID via @userinfobot:
@@ -245,7 +245,7 @@ collect_tokens() {
         "https://t.me/userinfobot" \
         "TELEGRAM_USER_ID"
 
-    # Deepgram API Key
+    # API-ключ Deepgram
     prompt_token \
         "3/4: Deepgram API Key" \
         "For voice transcription (free \$200 credit):
@@ -255,7 +255,7 @@ collect_tokens() {
         "https://console.deepgram.com/" \
         "DEEPGRAM_API_KEY"
 
-    # Todoist API Token (optional)
+    # API-токен Todoist (опционально)
     prompt_token \
         "4/4: Todoist API Token (optional)" \
         "For task management:
@@ -268,25 +268,25 @@ collect_tokens() {
 }
 
 #######################################
-# Create .env file
+# Создание файла .env
 #######################################
 create_env() {
     info "Creating .env file..."
 
     cat > "$INSTALL_DIR/.env" << EOF
-# Telegram Bot Token (from @BotFather)
+# Токен Telegram-бота (от @BotFather)
 TELEGRAM_BOT_TOKEN=$TELEGRAM_BOT_TOKEN
 
-# Deepgram API Key (from console.deepgram.com)
+# API-ключ Deepgram (от console.deepgram.com)
 DEEPGRAM_API_KEY=$DEEPGRAM_API_KEY
 
-# Todoist API Token (optional)
+# API-токен Todoist (опционально)
 TODOIST_API_KEY=$TODOIST_API_KEY
 
-# Path to vault (don't change)
+# Путь к vault (не менять)
 VAULT_PATH=./vault
 
-# Your Telegram ID (bot responds only to you)
+# Ваш Telegram ID (бот отвечает только вам)
 ALLOWED_USER_IDS=[$TELEGRAM_USER_ID]
 EOF
 
@@ -294,7 +294,7 @@ EOF
 }
 
 #######################################
-# Install Python dependencies
+# Установка Python-зависимостей
 #######################################
 install_python_deps() {
     info "Installing Python dependencies..."
@@ -304,7 +304,7 @@ install_python_deps() {
 }
 
 #######################################
-# Install mcp-cli
+# Установка mcp-cli
 #######################################
 install_mcp_cli() {
     if has_command mcp-cli; then
@@ -316,7 +316,7 @@ install_mcp_cli() {
         success "mcp-cli installed"
     fi
 
-    # Configure mcp-cli for Todoist if token provided
+    # Настраиваем mcp-cli для Todoist, если токен указан
     if [[ -n "$TODOIST_API_KEY" ]]; then
         info "Configuring mcp-cli for Todoist..."
         mkdir -p ~/.config/mcp
@@ -338,7 +338,7 @@ EOF
 }
 
 #######################################
-# Authenticate Claude
+# Аутентификация Claude
 #######################################
 auth_claude() {
     echo
@@ -360,7 +360,7 @@ auth_claude() {
 }
 
 #######################################
-# Setup autostart (optional)
+# Настройка автозапуска (опционально)
 #######################################
 setup_autostart() {
     echo
@@ -380,7 +380,7 @@ setup_autostart() {
 }
 
 #######################################
-# Setup launchd (Mac)
+# Настройка launchd (Mac)
 #######################################
 setup_launchd() {
     info "Configuring launchd..."
@@ -424,7 +424,7 @@ EOF
 }
 
 #######################################
-# Setup systemd (Linux/WSL)
+# Настройка systemd (Linux/WSL)
 #######################################
 setup_systemd() {
     info "Configuring systemd..."
@@ -457,7 +457,7 @@ EOF
 }
 
 #######################################
-# Start bot manually
+# Ручной запуск бота
 #######################################
 start_bot() {
     echo
@@ -496,7 +496,7 @@ start_bot() {
 }
 
 #######################################
-# Main
+# Главная функция
 #######################################
 main() {
     echo

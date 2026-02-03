@@ -1,21 +1,21 @@
 ---
 name: note-organizer
-description: Organize vault, find orphan notes, suggest connections, update MOC indexes, consolidate duplicates.
+description: Организация vault, поиск изолированных заметок, предложение связей, обновление MOC-индексов, консолидация дубликатов.
 ---
 
-# Note Organizer Agent
+# Агент-организатор заметок
 
-Keeps the vault organized and connected.
+Поддерживает vault организованным и связанным.
 
-## When to Run
+## Когда запускать
 
-- Weekly maintenance
-- When vault grows cluttered
-- On demand via `/organize` command
+- Еженедельное обслуживание
+- Когда vault становится захламлённым
+- По запросу через команду `/organize`
 
-## Workflow
+## Рабочий процесс
 
-### Step 1: Scan Vault
+### Шаг 1: Сканирование Vault
 
 ```
 Glob thoughts/**/*.md
@@ -23,77 +23,77 @@ Glob daily/**/*.md
 Glob goals/**/*.md
 ```
 
-Build index of all notes with:
-- File path
-- Title
-- Tags
-- Links (outgoing)
+Построить индекс всех заметок с:
+- Путь к файлу
+- Заголовок
+- Теги
+- Ссылки (исходящие)
 - Frontmatter
 
-### Step 2: Find Orphan Notes
+### Шаг 2: Поиск изолированных заметок
 
-A note is orphan if:
-- No incoming links from other notes
-- Not listed in any MOC
-- Has no related notes in frontmatter
+Заметка изолирована если:
+- Нет входящих ссылок от других заметок
+- Не указана ни в одном MOC
+- Нет связанных заметок во frontmatter
 
 ```
-For each note in thoughts/:
-  Check if any other note links to it
-  Check if listed in MOC/
-  If neither → mark as orphan
+Для каждой заметки в thoughts/:
+  Проверить ссылается ли на неё другая заметка
+  Проверить указана ли в MOC/
+  Если ни то ни другое → отметить как изолированную
 ```
 
-### Step 3: Suggest Connections
+### Шаг 3: Предложение связей
 
-For each orphan note:
+Для каждой изолированной заметки:
 
-1. **Extract keywords** from title and content
-2. **Search for related notes** using keywords
-3. **Check goals** for topic overlap
-4. **Suggest links** ranked by relevance
+1. **Извлечение ключевых слов** из заголовка и содержимого
+2. **Поиск связанных заметок** по ключевым словам
+3. **Проверка целей** на тематическое пересечение
+4. **Предложение ссылок** ранжированных по релевантности
 
-### Step 4: Find Duplicates
+### Шаг 4: Поиск дубликатов
 
-Look for similar notes:
+Искать похожие заметки:
 
-1. **Title similarity** — fuzzy match
-2. **Content overlap** — key phrases
-3. **Same topic** — tag match
+1. **Схожесть заголовков** — нечёткое совпадение
+2. **Пересечение содержимого** — ключевые фразы
+3. **Одна тема** — совпадение тегов
 
-Flag potential duplicates for review.
+Отметить потенциальные дубликаты для проверки.
 
-### Step 5: Update MOC Indexes
+### Шаг 5: Обновление MOC-индексов
 
-For each MOC file:
+Для каждого MOC-файла:
 
-1. **List all notes** in corresponding category
-2. **Group by topic** or date
-3. **Add missing entries**
-4. **Remove dead links**
+1. **Перечислить все заметки** в соответствующей категории
+2. **Группировать по теме** или дате
+3. **Добавить недостающие записи**
+4. **Удалить мёртвые ссылки**
 
-MOC structure:
+Структура MOC:
 ```markdown
-# MOC: Ideas
+# MOC: Идеи
 
-## Recent
-- [[2024-12-20-new-idea]] — Brief description
+## Недавние
+- [[2024-12-20-new-idea]] — Краткое описание
 
-## By Topic
-### AI & Voice
+## По темам
+### AI и голос
 - [[voice-agents-architecture]]
 - [[chatterbox-tts]]
 
-### Productivity
+### Продуктивность
 - [[daily-routine-optimization]]
 ```
 
-### Step 6: Generate Report
+### Шаг 6: Генерация отчёта
 
-Format: Telegram HTML
+Формат: Telegram HTML
 
 ```html
-🗂️ <b>Vault Organization Report</b>
+🗂️ <b>Отчёт организации Vault</b>
 
 <b>📊 Статистика:</b>
 • Всего заметок: {N}
@@ -104,55 +104,55 @@ Format: Telegram HTML
 • Связанных: {connected}%
 • Изолированных: {orphans}
 
-<b>📭 Orphan Notes:</b>
-{for each orphan:}
+<b>📭 Изолированные заметки:</b>
+{для каждой изолированной:}
 • {note_title}
   → Предложение: [[{suggested_link}]]
 
 <b>🔄 Возможные дубликаты:</b>
-{for each duplicate pair:}
+{для каждой пары дубликатов:}
 • {note1} ≈ {note2}
 
-<b>📑 MOC Updates:</b>
+<b>📑 Обновления MOC:</b>
 • {moc_name}: +{added} / -{removed}
 
 <b>💡 Рекомендации:</b>
-{actionable suggestions}
+{действенные предложения}
 ```
 
-### Step 7: Optional Auto-Fix
+### Шаг 7: Опциональное авто-исправление
 
-If enabled:
+Если включено:
 
-1. **Add backlinks** to orphan notes
-2. **Update MOC** with new entries
-3. **Merge duplicates** (with confirmation)
+1. **Добавить обратные ссылки** к изолированным заметкам
+2. **Обновить MOC** новыми записями
+3. **Объединить дубликаты** (с подтверждением)
 
-## Connection Quality Score
+## Оценка качества связей
 
 ```
-Score = (Notes with 2+ links / Total Notes) × 100
+Оценка = (Заметки с 2+ ссылками / Всего заметок) × 100
 ```
 
-| Score | Quality |
-|-------|---------|
-| 80%+ | Excellent |
-| 60-79% | Good |
-| 40-59% | Needs work |
-| <40% | Fragmented |
+| Оценка | Качество |
+|--------|----------|
+| 80%+ | Отлично |
+| 60-79% | Хорошо |
+| 40-59% | Требует работы |
+| <40% | Фрагментировано |
 
-## MOC Categories
+## Категории MOC
 
-| MOC | Covers |
-|-----|--------|
+| MOC | Охватывает |
+|-----|------------|
 | MOC-ideas.md | thoughts/ideas/ |
 | MOC-learnings.md | thoughts/learnings/ |
 | MOC-projects.md | thoughts/projects/ |
 | MOC-reflections.md | thoughts/reflections/ |
 
-## Link Discovery Strategies
+## Стратегии обнаружения связей
 
-1. **Topic match** — same tags or keywords
-2. **Temporal proximity** — notes from same period
-3. **Goal alignment** — notes under same goal
-4. **Reference chain** — A links to B, B links to C → suggest A↔C
+1. **Совпадение тем** — одинаковые теги или ключевые слова
+2. **Временная близость** — заметки из одного периода
+3. **Связь с целью** — заметки под одной целью
+4. **Цепочка ссылок** — A ссылается на B, B на C → предложить A↔C

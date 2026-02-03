@@ -1,4 +1,4 @@
-"""Process command handler."""
+"""Обработчик команды process."""
 
 import asyncio
 import logging
@@ -19,7 +19,7 @@ logger = logging.getLogger(__name__)
 
 @router.message(Command("process"))
 async def cmd_process(message: Message) -> None:
-    """Handle /process command - trigger Claude processing."""
+    """Обработка команды /process - запуск обработки Claude."""
     user_id = message.from_user.id if message.from_user else "unknown"
     logger.info("Process command triggered by user %s", user_id)
 
@@ -29,7 +29,7 @@ async def cmd_process(message: Message) -> None:
     processor = ClaudeProcessor(settings.vault_path)
     git = VaultGit(settings.vault_path)
 
-    # Run subprocess in thread to avoid blocking event loop
+    # Запускаем в потоке, чтобы не блокировать event loop
     async def process_with_progress() -> dict:
         task = asyncio.create_task(
             asyncio.to_thread(processor.process_daily, date.today())
@@ -45,21 +45,21 @@ async def cmd_process(message: Message) -> None:
                         f"⏳ Processing... ({elapsed // 60}m {elapsed % 60}s)"
                     )
                 except Exception:
-                    pass  # Ignore edit errors
+                    pass  # Игнорируем ошибки редактирования
 
         return await task
 
     report = await process_with_progress()
 
-    # Commit and push changes
+    # Коммитим и пушим изменения
     if "error" not in report:
         today = date.today().isoformat()
         await asyncio.to_thread(git.commit_and_push, f"chore: process daily {today}")
 
-    # Format and send report
+    # Форматируем и отправляем отчёт
     formatted = format_process_report(report)
     try:
         await status_msg.edit_text(formatted)
     except Exception:
-        # Fallback: send without HTML parsing
+        # Запасной вариант: отправить без HTML-парсинга
         await status_msg.edit_text(formatted, parse_mode=None)

@@ -1,4 +1,4 @@
-"""Entry point for running d-brain as a module."""
+"""Точка входа для запуска d-brain как модуля."""
 
 import asyncio
 import logging
@@ -12,7 +12,7 @@ logger = logging.getLogger(__name__)
 
 
 async def main() -> None:
-    """Main entry point."""
+    """Главная точка входа."""
     from d_brain.bot.main import run_bot
     from d_brain.config import get_settings
 

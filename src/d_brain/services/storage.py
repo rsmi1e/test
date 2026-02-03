@@ -1,11 +1,11 @@
-"""Vault storage service for saving entries."""
+"""Сервис хранилища vault для сохранения записей."""
 
 from datetime import date, datetime
 from pathlib import Path
 
 
 class VaultStorage:
-    """Service for storing entries in Obsidian vault."""
+    """Сервис для сохранения записей в Obsidian vault."""
 
     def __init__(self, vault_path: Path) -> None:
         self.vault_path = Path(vault_path)
@@ -13,17 +13,17 @@ class VaultStorage:
         self.attachments_path = self.vault_path / "attachments"
 
     def _ensure_dirs(self) -> None:
-        """Ensure required directories exist."""
+        """Убедиться, что необходимые директории существуют."""
         self.daily_path.mkdir(parents=True, exist_ok=True)
         self.attachments_path.mkdir(parents=True, exist_ok=True)
 
     def get_daily_file(self, day: date) -> Path:
-        """Get path to daily file for given date."""
+        """Получить путь к ежедневному файлу для указанной даты."""
         self._ensure_dirs()
         return self.daily_path / f"{day.isoformat()}.md"
 
     def read_daily(self, day: date) -> str:
-        """Read content of daily file."""
+        """Прочитать содержимое ежедневного файла."""
         file_path = self.get_daily_file(day)
         if not file_path.exists():
             return ""
@@ -35,12 +35,12 @@ class VaultStorage:
         timestamp: datetime,
         msg_type: str,
     ) -> None:
-        """Append entry to daily file.
+        """Добавить запись в ежедневный файл.
 
         Args:
-            text: Content to append
-            timestamp: Entry timestamp
-            msg_type: Type marker like [voice], [text], [photo], [forward from: Name]
+            text: Контент для добавления
+            timestamp: Временная метка записи
+            msg_type: Маркер типа: [voice], [text], [photo], [forward from: Name]
         """
         self._ensure_dirs()
         file_path = self.get_daily_file(timestamp.date())
@@ -52,7 +52,7 @@ class VaultStorage:
             f.write(entry)
 
     def get_attachments_dir(self, day: date) -> Path:
-        """Get attachments directory for given date."""
+        """Получить директорию вложений для указанной даты."""
         dir_path = self.attachments_path / day.isoformat()
         dir_path.mkdir(parents=True, exist_ok=True)
         return dir_path
@@ -64,16 +64,16 @@ class VaultStorage:
         timestamp: datetime,
         extension: str = "jpg",
     ) -> str:
-        """Save attachment and return relative path for Obsidian embed.
+        """Сохранить вложение и вернуть относительный путь для Obsidian-встраивания.
 
         Args:
-            data: File bytes
-            day: Date for organizing
-            timestamp: Timestamp for filename
-            extension: File extension
+            data: Байты файла
+            day: Дата для организации
+            timestamp: Временная метка для имени файла
+            extension: Расширение файла
 
         Returns:
-            Relative path for Obsidian embed: attachments/YYYY-MM-DD/img-HHMMSS.ext
+            Относительный путь для Obsidian-встраивания: attachments/YYYY-MM-DD/img-HHMMSS.ext
         """
         dir_path = self.get_attachments_dir(day)
         time_str = timestamp.strftime("%H%M%S")

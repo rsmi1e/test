@@ -1,4 +1,4 @@
-"""JSONL-based session persistence for storing all interactions."""
+"""JSONL-хранилище сессий для сохранения всех взаимодействий."""
 
 import json
 from dataclasses import asdict, dataclass
@@ -9,23 +9,23 @@ from typing import Any
 
 @dataclass
 class SessionEntry:
-    """Single session entry."""
+    """Одна запись сессии."""
 
     timestamp: str
-    type: str  # voice, text, photo, forward, command
+    type: str  # voice, text, photo, forward, command (голос, текст, фото, пересланное, команда)
     content: str
     metadata: dict[str, Any] | None = None
 
     def to_dict(self) -> dict[str, Any]:
-        """Convert to dictionary for JSON serialization."""
+        """Преобразовать в словарь для JSON-сериализации."""
         return {k: v for k, v in asdict(self).items() if v is not None}
 
 
 class SessionStorage:
-    """JSONL-based session storage for append-only reliability.
+    """JSONL-хранилище сессий с надёжностью append-only.
 
-    Stores all interactions in daily JSONL files for later analysis
-    and context retrieval.
+    Сохраняет все взаимодействия в ежедневные JSONL-файлы для
+    последующего анализа и извлечения контекста.
     """
 
     def __init__(self, vault_path: Path) -> None:
@@ -33,11 +33,11 @@ class SessionStorage:
         self.sessions_path = self.vault_path / "sessions"
 
     def _ensure_dirs(self) -> None:
-        """Ensure sessions directory exists."""
+        """Убедиться, что директория сессий существует."""
         self.sessions_path.mkdir(parents=True, exist_ok=True)
 
     def _get_session_file(self, day: date) -> Path:
-        """Get path to session file for given date."""
+        """Получить путь к файлу сессии для указанной даты."""
         self._ensure_dirs()
         return self.sessions_path / f"{day.isoformat()}.jsonl"
 
@@ -48,13 +48,13 @@ class SessionStorage:
         timestamp: datetime | None = None,
         metadata: dict[str, Any] | None = None,
     ) -> None:
-        """Append entry to session file.
+        """Добавить запись в файл сессии.
 
         Args:
-            entry_type: Type of entry (voice, text, photo, forward, command)
-            content: Entry content
-            timestamp: Entry timestamp (defaults to now)
-            metadata: Optional metadata dict
+            entry_type: Тип записи (voice, text, photo, forward, command)
+            content: Содержимое записи
+            timestamp: Временная метка записи (по умолчанию - текущее время)
+            metadata: Опциональный словарь метаданных
         """
         if timestamp is None:
             timestamp = datetime.now()
@@ -71,11 +71,11 @@ class SessionStorage:
             f.write(json.dumps(entry.to_dict(), ensure_ascii=False) + "\n")
 
     def get_today(self) -> list[SessionEntry]:
-        """Get all entries for today."""
+        """Получить все записи за сегодня."""
         return self.get_day(date.today())
 
     def get_day(self, day: date) -> list[SessionEntry]:
-        """Get all entries for a specific day."""
+        """Получить все записи за конкретный день."""
         file_path = self._get_session_file(day)
         if not file_path.exists():
             return []
@@ -97,13 +97,13 @@ class SessionStorage:
         return entries
 
     def get_recent(self, days: int = 7) -> list[SessionEntry]:
-        """Get entries from the last N days.
+        """Получить записи за последние N дней.
 
         Args:
-            days: Number of days to look back (default 7)
+            days: Количество дней назад (по умолчанию 7)
 
         Returns:
-            List of entries sorted by timestamp (oldest first)
+            Список записей, отсортированный по времени (сначала старые)
         """
         from datetime import timedelta
 
@@ -114,15 +114,15 @@ class SessionStorage:
             day = today - timedelta(days=i)
             entries.extend(self.get_day(day))
 
-        # Sort by timestamp (oldest first)
+        # Сортировка по времени (сначала старые)
         entries.sort(key=lambda e: e.timestamp)
         return entries
 
     def get_stats(self) -> dict[str, Any]:
-        """Get statistics about stored sessions.
+        """Получить статистику по сохранённым сессиям.
 
         Returns:
-            Dict with stats: total_entries, by_type, by_day, date_range
+            Словарь со статистикой: total_entries, by_type, by_day, date_range
         """
         stats: dict[str, Any] = {
             "total_entries": 0,
@@ -138,7 +138,7 @@ class SessionStorage:
         if not session_files:
             return stats
 
-        # Parse first and last dates from filenames
+        # Извлекаем первую и последнюю даты из имён файлов
         stats["date_range"]["first"] = session_files[0].stem
         stats["date_range"]["last"] = session_files[-1].stem
 

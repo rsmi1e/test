@@ -1,9 +1,9 @@
-# Ideas
+# Идеи
 
-## Recent
+## Последние
 
-<!-- Recent ideas will be added here -->
+<!-- Последние идеи добавляются сюда -->
 
-## By Topic
+## По темам
 
-<!-- Ideas organized by topic -->
+<!-- Идеи организованы по темам -->

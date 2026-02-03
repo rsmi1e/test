@@ -1,9 +1,9 @@
-"""Bot FSM states."""
+"""FSM-состояния бота."""
 
 from aiogram.fsm.state import State, StatesGroup
 
 
 class DoCommandState(StatesGroup):
-    """States for /do command flow."""
+    """Состояния для потока команды /do."""
 
-    waiting_for_input = State()  # Waiting for voice or text after /do
+    waiting_for_input = State()  # Ожидание голосового или текстового ввода после /do

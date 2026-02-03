@@ -1,15 +1,15 @@
-# Projects
+# Проекты
 
-Map of Content for project notes.
+Карта содержания для заметок о проектах.
 
-## Active
+## Активные
 
-<!-- Active project thoughts -->
+<!-- Мысли по активным проектам -->
 
-## Archive
+## Архив
 
-<!-- Completed projects -->
+<!-- Завершённые проекты -->
 
 ---
 
-*Updated automatically by the processor*
+*Обновляется автоматически процессором*

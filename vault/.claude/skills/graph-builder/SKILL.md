@@ -1,75 +1,75 @@
 ---
 name: graph-builder
-description: Analyze and build knowledge graph links in Obsidian vault. Find orphan notes, suggest connections, add backlinks, visualize link structure. Triggers on /graph, "analyze links", "find orphans", "suggest connections".
+description: Анализ и построение графа знаний в Obsidian vault. Поиск изолированных заметок, предложение связей, добавление обратных ссылок, визуализация структуры ссылок. Запускается через /graph, "analyze links", "find orphans", "suggest connections".
 ---
 
-# Graph Builder
+# Построитель графа
 
-Analyze vault link structure and build meaningful connections between notes.
+Анализ структуры ссылок vault и построение осмысленных связей между заметками.
 
-## Use Cases
+## Сценарии использования
 
-1. **Analyze** — Statistics and insights about vault graph
-2. **Find Orphans** — Notes without incoming/outgoing links
-3. **Suggest Links** — AI-powered connection recommendations
-4. **Add Links** — Batch link creation based on content analysis
-5. **Visualize** — Export graph data for visualization
+1. **Анализ** — Статистика и инсайты о графе vault
+2. **Поиск изолированных** — Заметки без входящих/исходящих ссылок
+3. **Предложение связей** — Рекомендации связей на основе ИИ
+4. **Добавление ссылок** — Пакетное создание ссылок на основе анализа содержимого
+5. **Визуализация** — Экспорт данных графа для визуализации
 
-## Quick Commands
+## Быстрые команды
 
-| Command | Action |
-|---------|--------|
-| `/graph analyze` | Full vault analysis with stats |
-| `/graph orphans` | List unconnected notes |
-| `/graph suggest` | Get link suggestions |
-| `/graph add` | Apply suggested links |
+| Команда | Действие |
+|---------|----------|
+| `/graph analyze` | Полный анализ vault со статистикой |
+| `/graph orphans` | Список несвязанных заметок |
+| `/graph suggest` | Получить предложения по ссылкам |
+| `/graph add` | Применить предложенные ссылки |
 
-## Analysis Output
+## Вывод анализа
 
 ```
-📊 Vault Graph Analysis
+📊 Анализ графа Vault
 
-Total notes: 247
-Total links: 892
-Orphan notes: 12
-Most connected: [[MEMORY]] (47 links)
-Weakest domain: learnings/ (avg 1.2 links/note)
+Всего заметок: 247
+Всего ссылок: 892
+Изолированных заметок: 12
+Наиболее связанная: [[MEMORY]] (47 ссылок)
+Слабейший домен: learnings/ (в среднем 1.2 ссылки/заметка)
 
-🔗 Suggested connections:
-• [[Project A]] ↔ [[Client X]] (mentioned 5x)
-• [[Idea B]] → [[MOC/Ideas]] (category match)
+🔗 Предлагаемые связи:
+• [[Проект A]] ↔ [[Клиент X]] (упоминается 5 раз)
+• [[Идея B]] → [[MOC/Ideas]] (совпадение категории)
 ```
 
-## Domain Configuration
+## Конфигурация доменов
 
-Domains are configured in `references/domains.md`. Default structure:
+Домены настраиваются в `references/domains.md`. Структура по умолчанию:
 
-- **daily/** — Daily journal entries
-- **thoughts/** — Processed ideas, reflections, learnings
-- **goals/** — Goal cascade files
-- **MOC/** — Maps of Content (index pages)
-- **projects/** — Project notes
+- **daily/** — Дневные записи
+- **thoughts/** — Обработанные идеи, размышления, наработки
+- **goals/** — Файлы иерархии целей
+- **MOC/** — Карты содержания (индексные страницы)
+- **projects/** — Заметки проектов
 
-## Link Building Strategy
+## Стратегия построения ссылок
 
-1. **Entity extraction** — Find mentions of existing notes
-2. **Category mapping** — Connect notes to relevant MOCs
-3. **Temporal links** — Link daily entries to related thoughts
-4. **Cross-domain** — Bridge domains (project ↔ goal ↔ daily)
+1. **Извлечение сущностей** — Поиск упоминаний существующих заметок
+2. **Сопоставление категорий** — Связь заметок с релевантными MOC
+3. **Временные ссылки** — Связь дневных записей с соответствующими мыслями
+4. **Кросс-доменные связи** — Мосты между доменами (проект ↔ цель ↔ дневник)
 
-## Scripts
+## Скрипты
 
-- `scripts/analyze.py` — Graph statistics and orphan detection
-- `scripts/add_links.py` — Batch link insertion
+- `scripts/analyze.py` — Статистика графа и обнаружение изолированных заметок
+- `scripts/add_links.py` — Пакетная вставка ссылок
 
-## References
+## Справочные материалы
 
-- `references/domains.md` — Domain definitions and rules
-- `references/frontmatter.md` — Frontmatter schema for notes
+- `references/domains.md` — Определения доменов и правила
+- `references/frontmatter.md` — Схема frontmatter для заметок
 
-## Output Format
+## Формат вывода
 
-Reports use plain markdown (for vault notes) or HTML (for Telegram).
+Отчёты используют обычный markdown (для заметок vault) или HTML (для Telegram).
 
-For vault: Standard markdown with [[wiki-links]]
-For Telegram: HTML tags (b, i, code only)
+Для vault: Стандартный markdown с [[wiki-ссылками]]
+Для Telegram: HTML-теги (только b, i, code)

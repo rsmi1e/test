@@ -1,4 +1,4 @@
-"""Weekly digest command handler."""
+"""Обработчик команды недельного дайджеста."""
 
 import asyncio
 import logging
@@ -18,7 +18,7 @@ logger = logging.getLogger(__name__)
 
 @router.message(Command("weekly"))
 async def cmd_weekly(message: Message) -> None:
-    """Handle /weekly command - generate weekly digest."""
+    """Обработка команды /weekly - генерация недельного дайджеста."""
     user_id = message.from_user.id if message.from_user else "unknown"
     logger.info("Weekly digest triggered by user %s", user_id)
 
@@ -49,7 +49,7 @@ async def cmd_weekly(message: Message) -> None:
 
     report = await run_with_progress()
 
-    # Commit any changes (weekly goal updates, etc)
+    # Коммитим изменения (обновления недельных целей и т.д.)
     if "error" not in report:
         await asyncio.to_thread(git.commit_and_push, "chore: weekly digest")
 

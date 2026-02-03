@@ -1,82 +1,82 @@
-# Domain Configuration
+# Конфигурация доменов
 
-Domains define the organizational structure of the vault. Each domain has specific linking rules and priorities.
+Домены определяют организационную структуру vault. Каждый домен имеет специфические правила связывания и приоритеты.
 
-## Core Domains
+## Основные домены
 
 ### daily/
-**Purpose:** Daily journal entries, raw captures
-**Format:** `YYYY-MM-DD.md`
-**Linking:**
-- Outgoing to thoughts/ when content is processed
-- Outgoing to projects/ when project mentioned
-- Should reference MOCs for categorization
+**Назначение:** Дневные записи, сырые захваты
+**Формат:** `YYYY-MM-DD.md`
+**Связывание:**
+- Исходящие в thoughts/ когда содержимое обработано
+- Исходящие в projects/ когда упомянут проект
+- Должны ссылаться на MOC для категоризации
 
 ### thoughts/
-**Purpose:** Processed and refined ideas
-**Subdirectories:**
-- `ideas/` — Creative concepts, innovations
-- `reflections/` — Personal insights, lessons learned
-- `learnings/` — Knowledge captured from reading/experience
-- `projects/` — Project-specific notes
+**Назначение:** Обработанные и уточнённые идеи
+**Подкаталоги:**
+- `ideas/` — Творческие концепции, инновации
+- `reflections/` — Личные инсайты, усвоенные уроки
+- `learnings/` — Знания из чтения/опыта
+- `projects/` — Заметки по проектам
 
-**Linking:**
-- Incoming from daily/ (source entries)
-- Outgoing to MOC/ (categorization)
-- Cross-links within thoughts/ (related concepts)
+**Связывание:**
+- Входящие из daily/ (исходные записи)
+- Исходящие в MOC/ (категоризация)
+- Перекрёстные ссылки внутри thoughts/ (связанные концепции)
 
 ### goals/
-**Purpose:** Goal hierarchy and tracking
-**Files:**
-- `0-vision-3y.md` — Long-term vision
-- `1-yearly-YYYY.md` — Annual goals
-- `2-monthly.md` — Monthly priorities
-- `3-weekly.md` — Weekly focus
+**Назначение:** Иерархия целей и отслеживание
+**Файлы:**
+- `0-vision-3y.md` — Долгосрочное видение
+- `1-yearly-YYYY.md` — Годовые цели
+- `2-monthly.md` — Месячные приоритеты
+- `3-weekly.md` — Недельный фокус
 
-**Linking:**
-- Incoming from thoughts/ (ideas aligned with goals)
-- Incoming from daily/ (progress updates)
-- Should be highly connected as navigation hubs
+**Связывание:**
+- Входящие из thoughts/ (идеи, согласованные с целями)
+- Входящие из daily/ (обновления прогресса)
+- Должны быть высоко связаны как навигационные хабы
 
 ### MOC/
-**Purpose:** Maps of Content — index pages
-**Linking:**
-- Incoming from all domains (everything should have a MOC)
-- Outgoing to related MOCs
-- Central navigation hubs
+**Назначение:** Карты содержания — индексные страницы
+**Связывание:**
+- Входящие из всех доменов (всё должно иметь MOC)
+- Исходящие к связанным MOC
+- Центральные навигационные хабы
 
 ### projects/
-**Purpose:** Active project documentation
-**Linking:**
-- Incoming from daily/ (work logs)
-- Incoming from thoughts/ (related ideas)
-- Outgoing to goals/ (alignment)
+**Назначение:** Документация активных проектов
+**Связывание:**
+- Входящие из daily/ (рабочие логи)
+- Входящие из thoughts/ (связанные идеи)
+- Исходящие в goals/ (согласование)
 
-## Link Priority Rules
+## Правила приоритетов ссылок
 
-When suggesting links, prioritize:
+При предложении ссылок приоритизировать:
 
-1. **Orphan → MOC** — Every note should belong to a Map of Content
-2. **Daily → Thought** — Processed entries link to their refined notes
-3. **Thought → Goal** — Ideas should align with goals
-4. **Cross-domain** — Bridge related concepts across domains
+1. **Изолированная → MOC** — Каждая заметка должна принадлежать Карте содержания
+2. **Daily → Thought** — Обработанные записи ссылаются на их уточнённые заметки
+3. **Thought → Goal** — Идеи должны быть согласованы с целями
+4. **Кросс-доменные** — Мосты между связанными концепциями из разных доменов
 
-## Custom Domains
+## Пользовательские домены
 
-Add custom domains by creating subdirectories and documenting them here:
+Добавляйте пользовательские домены создавая подкаталоги и документируя их здесь:
 
 ```markdown
 ### your-domain/
-**Purpose:** Description
-**Linking:** Rules for incoming/outgoing links
+**Назначение:** Описание
+**Связывание:** Правила для входящих/исходящих ссылок
 ```
 
-## Entity Patterns
+## Паттерны сущностей
 
-Common patterns to detect for auto-linking:
+Общие паттерны для обнаружения при автосвязывании:
 
-- `[[Note Name]]` — Existing wiki-links
-- `@mention` — People/contacts (if contacts domain exists)
-- `#tag` — Tags that may map to notes
-- Project names — Match against projects/ directory
-- Dates — Link to daily/ entries
+- `[[Название заметки]]` — Существующие wiki-ссылки
+- `@упоминание` — Люди/контакты (если домен контактов существует)
+- `#тег` — Теги, которые могут соответствовать заметкам
+- Названия проектов — Сопоставление с каталогом projects/
+- Даты — Ссылки на записи daily/

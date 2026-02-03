@@ -1,4 +1,4 @@
-"""Text message handler."""
+"""Обработчик текстовых сообщений."""
 
 import logging
 from datetime import datetime
@@ -15,7 +15,7 @@ logger = logging.getLogger(__name__)
 
 @router.message(lambda m: m.text is not None and not m.text.startswith("/"))
 async def handle_text(message: Message) -> None:
-    """Handle text messages (excluding commands)."""
+    """Обработка текстовых сообщений (кроме команд)."""
     if not message.text or not message.from_user:
         return
 

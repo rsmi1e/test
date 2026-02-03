@@ -1,11 +1,11 @@
 #!/bin/bash
 
 # =============================================================================
-# Agent Second Brain - Bootstrap Script
+# Agent Second Brain - Скрипт начальной загрузки
 # =============================================================================
-# Downloads setup.sh and runs it properly (not via pipe)
+# Скачивает setup.sh и запускает его корректно (не через pipe)
 #
-# Usage:
+# Использование:
 #   curl -fsSL https://raw.githubusercontent.com/smixs/agent-second-brain/main/bootstrap.sh | bash
 # =============================================================================
 
@@ -20,7 +20,7 @@ echo ""
 echo -e "${CYAN}Agent Second Brain - Bootstrap${NC}"
 echo ""
 
-# Check if running as root
+# Проверяем, запущен ли от root
 if [ "$EUID" -eq 0 ]; then
     echo -e "${RED}[X] Do not run as root!${NC}"
     echo "    Create a user first: adduser myuser && usermod -aG sudo myuser"
@@ -28,15 +28,15 @@ if [ "$EUID" -eq 0 ]; then
     exit 1
 fi
 
-# Always download from original repo
+# Всегда скачиваем из оригинального репозитория
 SETUP_URL="https://raw.githubusercontent.com/smixs/agent-second-brain/main/setup.sh"
 
 echo "Downloading setup script..."
 
-# Create temp file
+# Создаём временный файл
 TEMP_SCRIPT=$(mktemp /tmp/setup-XXXXXX.sh)
 
-# Download setup script
+# Скачиваем скрипт установки
 if command -v curl &> /dev/null; then
     curl -fsSL "$SETUP_URL" -o "$TEMP_SCRIPT"
 elif command -v wget &> /dev/null; then
@@ -56,7 +56,7 @@ fi
 echo -e "${GREEN}[OK] Downloaded${NC}"
 echo ""
 
-# Make executable and run PROPERLY (not via pipe!)
-# exec replaces current process, so stdin works normally
+# Делаем исполняемым и запускаем КОРРЕКТНО (не через pipe!)
+# exec заменяет текущий процесс, поэтому stdin работает нормально
 chmod +x "$TEMP_SCRIPT"
 exec bash "$TEMP_SCRIPT"

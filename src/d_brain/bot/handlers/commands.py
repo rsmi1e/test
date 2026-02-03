@@ -1,4 +1,4 @@
-"""Command handlers for /start, /help, /status."""
+"""Обработчики команд /start, /help, /status."""
 
 from datetime import date
 
@@ -15,7 +15,7 @@ router = Router(name="commands")
 
 @router.message(Command("start"))
 async def cmd_start(message: Message) -> None:
-    """Handle /start command."""
+    """Обработка команды /start."""
     await message.answer(
         "<b>d-brain</b> - твой голосовой дневник\n\n"
         "Отправляй мне:\n"
@@ -36,7 +36,7 @@ async def cmd_start(message: Message) -> None:
 
 @router.message(Command("help"))
 async def cmd_help(message: Message) -> None:
-    """Handle /help command."""
+    """Обработка команды /help."""
     await message.answer(
         "<b>Как использовать d-brain:</b>\n\n"
         "1. Отправь голосовое — я транскрибирую и сохраню\n"
@@ -56,7 +56,7 @@ async def cmd_help(message: Message) -> None:
 
 @router.message(Command("status"))
 async def cmd_status(message: Message) -> None:
-    """Handle /status command."""
+    """Обработка команды /status."""
     settings = get_settings()
     storage = VaultStorage(settings.vault_path)
 

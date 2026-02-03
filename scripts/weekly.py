@@ -1,12 +1,12 @@
 #!/usr/bin/env python
-"""Weekly digest script - generates and sends to Telegram."""
+"""Скрипт недельного дайджеста - генерирует и отправляет в Telegram."""
 
 import asyncio
 import logging
 import sys
 from pathlib import Path
 
-# Add project root to path
+# Добавляем корень проекта в path
 sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
 
 from aiogram import Bot
@@ -25,7 +25,7 @@ logger = logging.getLogger(__name__)
 
 
 async def main() -> None:
-    """Generate weekly digest and send to Telegram."""
+    """Сгенерировать недельный дайджест и отправить в Telegram."""
     settings = get_settings()
     processor = ClaudeProcessor(settings.vault_path)
     git = VaultGit(settings.vault_path)
@@ -40,10 +40,10 @@ async def main() -> None:
     else:
         report = result.get("report", "No output")
         logger.info("Weekly digest generated successfully")
-        # Commit any changes
+        # Коммитим изменения
         git.commit_and_push("chore: weekly digest")
 
-    # Send to Telegram
+    # Отправляем в Telegram
     bot = Bot(
         token=settings.telegram_bot_token,
         default=DefaultBotProperties(parse_mode=ParseMode.HTML),
@@ -57,7 +57,7 @@ async def main() -> None:
         try:
             await bot.send_message(chat_id=user_id, text=report)
         except Exception:
-            # Fallback: send without HTML parsing
+            # Запасной вариант: отправить без HTML-парсинга
             await bot.send_message(chat_id=user_id, text=report, parse_mode=None)
 
         logger.info("Weekly digest sent to user %s", user_id)

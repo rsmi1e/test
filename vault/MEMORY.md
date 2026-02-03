@@ -1,75 +1,75 @@
-# Long-term Memory
+# Долговременная память
 
-Curated knowledge that persists across sessions. Layer 2 of Clawdbot memory architecture.
+Курированные знания, сохраняемые между сессиями. Второй слой архитектуры памяти.
 
-## User Profile
+## Профиль пользователя
 
-| Field | Value |
-|-------|-------|
-| Name | [Your name] |
-| Timezone | [Your timezone, e.g., UTC+5] |
-| Location | [City/Country] |
-| Primary language | [e.g., Russian/English] |
+| Поле | Значение |
+|------|----------|
+| Имя | [Ваше имя] |
+| Часовой пояс | [Ваш часовой пояс, например UTC+3] |
+| Локация | [Город/Страна] |
+| Основной язык | [например, Русский/Английский] |
 
-## Preferences
+## Предпочтения
 
-### Tech Stack
-- Languages: [e.g., Python, TypeScript]
-- Frameworks: [e.g., React, FastAPI]
-- Tools: [e.g., Cursor, Claude Code]
+### Технический стек
+- Языки: [например, Python, TypeScript]
+- Фреймворки: [например, React, FastAPI]
+- Инструменты: [например, Cursor, Claude Code]
 
-### Communication Style
-- Preferred response language: [Russian/English/Mixed]
-- Detail level: [Brief/Detailed]
-- Code comments: [Minimal/Verbose]
+### Стиль общения
+- Предпочтительный язык ответов: [Русский/Английский/Смешанный]
+- Уровень детализации: [Краткий/Подробный]
+- Комментарии в коде: [Минимальные/Подробные]
 
-### Habits
-- Morning routine: [if relevant]
-- Work hours: [e.g., 10:00-19:00]
-- Planning cadence: [weekly/daily]
+### Привычки
+- Утренняя рутина: [если релевантно]
+- Рабочие часы: [например, 10:00-19:00]
+- Частота планирования: [еженедельно/ежедневно]
 
-## Key Decisions
+## Ключевые решения
 
-| Date | Decision | Context |
-|------|----------|---------|
-| YYYY-MM-DD | Example: Use uv instead of pip | Better dependency management |
+| Дата | Решение | Контекст |
+|------|---------|----------|
+| YYYY-MM-DD | Пример: Использовать uv вместо pip | Лучшее управление зависимостями |
 
-## Active Context
+## Активный контекст
 
-### ONE Big Thing (This Week)
-<!-- From goals/3-weekly.md -->
-- [ ] [Current week's main focus]
+### ONE Big Thing (На эту неделю)
+<!-- Из goals/3-weekly.md -->
+- [ ] [Главный фокус текущей недели]
 
-### Hot Projects
-1. [Project name] — [status/next action]
+### Горячие проекты
+1. [Название проекта] — [статус/следующее действие]
 
-### Pipeline/Leads
-<!-- If applicable -->
-- [Lead name] — [status]
+### Пайплайн/Лиды
+<!-- Если применимо -->
+- [Имя лида] — [статус]
 
-## Key People
+## Ключевые люди
 
-| Name | Role | Contact | Notes |
-|------|------|---------|-------|
-| [Name] | [Role] | [Telegram/Email] | [Context] |
+| Имя | Роль | Контакт | Заметки |
+|-----|------|---------|---------|
+| [Имя] | [Роль] | [Telegram/Email] | [Контекст] |
 
-## Learnings
+## Наработки
 
-### What Worked
-- [Pattern/approach that was successful]
+### Что сработало
+- [Паттерн/подход, который был успешным]
 
-### What Didn't Work
-- [Anti-pattern to avoid]
+### Что не сработало
+- [Антипаттерн, которого следует избегать]
 
-### Rules to Remember
-- [Important rule discovered during work]
+### Правила для запоминания
+- [Важное правило, открытое в процессе работы]
 
-## Quick Links
+## Быстрые ссылки
 
-- [[goals/3-weekly]] — Weekly focus
-- [[goals/2-monthly]] — Monthly priorities
-- [[MOC/index]] — Maps of Content
+- [[goals/3-weekly]] — Фокус на неделю
+- [[goals/2-monthly]] — Приоритеты месяца
+- [[MOC/index]] — Карты содержания
 
 ---
 
-*Last updated: YYYY-MM-DD*
+*Последнее обновление: YYYY-MM-DD*

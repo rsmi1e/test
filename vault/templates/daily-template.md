@@ -1,4 +1,4 @@
 # {{date}}
 
-<!-- Daily file for {{date}} -->
-<!-- Entries are added automatically by d-brain bot -->
+<!-- Дневной файл для {{date}} -->
+<!-- Записи добавляются автоматически ботом d-brain -->

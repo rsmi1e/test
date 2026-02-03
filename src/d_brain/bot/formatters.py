@@ -1,59 +1,59 @@
-"""Report formatters for Telegram messages."""
+"""Форматтеры отчётов для сообщений Telegram."""
 
 import html
 import re
 from typing import Any
 
 
-# Allowed HTML tags in Telegram
+# Разрешённые HTML-теги в Telegram
 ALLOWED_TAGS = {"b", "i", "code", "pre", "a", "s", "u"}
 
 
 def sanitize_telegram_html(text: str) -> str:
-    """Sanitize HTML for Telegram, keeping only allowed tags.
+    """Очистить HTML для Telegram, сохранив только разрешённые теги.
 
-    Telegram supports: <b>, <i>, <code>, <pre>, <a>, <s>, <u>
+    Telegram поддерживает: <b>, <i>, <code>, <pre>, <a>, <s>, <u>
 
     Args:
-        text: Raw HTML text from Claude
+        text: Сырой HTML-текст от Claude
 
     Returns:
-        Sanitized HTML safe for Telegram
+        Очищенный HTML, безопасный для Telegram
     """
     if not text:
         return ""
 
-    # First, escape any raw < > that are not part of tags
-    # This regex matches < or > not followed/preceded by tag patterns
+    # Сначала экранируем все сырые < >, которые не являются частью тегов
+    # Этот regex сопоставляет < или >, не следующие за/перед паттернами тегов
     result = []
     i = 0
     while i < len(text):
         if text[i] == "<":
-            # Check if this looks like a valid tag
+            # Проверяем, похоже ли это на валидный тег
             tag_match = re.match(r"</?([a-zA-Z]+)(?:\s[^>]*)?>", text[i:])
             if tag_match:
                 tag_name = tag_match.group(1).lower()
                 if tag_name in ALLOWED_TAGS:
-                    # Keep the allowed tag
+                    # Сохраняем разрешённый тег
                     result.append(tag_match.group(0))
                     i += len(tag_match.group(0))
                     continue
                 else:
-                    # Escape disallowed tag
+                    # Экранируем запрещённый тег
                     result.append("&lt;")
                     i += 1
                     continue
             else:
-                # Not a valid tag pattern, escape
+                # Не валидный паттерн тега, экранируем
                 result.append("&lt;")
                 i += 1
                 continue
         elif text[i] == ">":
-            # Standalone > should be escaped
+            # Одиночный > должен быть экранирован
             result.append("&gt;")
             i += 1
         elif text[i] == "&":
-            # Check if already escaped
+            # Проверяем, уже ли экранировано
             entity_match = re.match(r"&(amp|lt|gt|quot|#\d+|#x[0-9a-fA-F]+);", text[i:])
             if entity_match:
                 result.append(entity_match.group(0))
@@ -69,13 +69,13 @@ def sanitize_telegram_html(text: str) -> str:
 
 
 def validate_telegram_html(text: str) -> bool:
-    """Validate that HTML tags are properly closed.
+    """Проверить, что HTML-теги правильно закрыты.
 
     Args:
-        text: HTML text to validate
+        text: HTML-текст для проверки
 
     Returns:
-        True if valid, False otherwise
+        True если валидно, False иначе
     """
     tag_stack = []
     tag_pattern = re.compile(r"<(/?)([a-zA-Z]+)(?:\s[^>]*)?>")
@@ -98,32 +98,32 @@ def validate_telegram_html(text: str) -> bool:
 
 
 def truncate_html(text: str, max_length: int = 4096) -> str:
-    """Truncate HTML text while keeping tags balanced.
+    """Обрезать HTML-текст, сохраняя баланс тегов.
 
     Args:
-        text: HTML text
-        max_length: Maximum length (Telegram limit is 4096)
+        text: HTML-текст
+        max_length: Максимальная длина (лимит Telegram - 4096)
 
     Returns:
-        Truncated text with balanced tags
+        Обрезанный текст со сбалансированными тегами
     """
     if len(text) <= max_length:
         return text
 
-    # Find a safe cut point
-    cut_point = max_length - 50  # Leave room for closing tags and ellipsis
+    # Находим безопасную точку обрезки
+    cut_point = max_length - 50  # Оставляем место для закрывающих тегов и многоточия
 
-    # Don't cut in the middle of a tag
+    # Не обрезаем посередине тега
     last_open = text.rfind("<", 0, cut_point)
     last_close = text.rfind(">", 0, cut_point)
 
     if last_open > last_close:
-        # We're in the middle of a tag, cut before it
+        # Мы посередине тега, обрезаем перед ним
         cut_point = last_open
 
     truncated = text[:cut_point]
 
-    # Close any open tags
+    # Закрываем все открытые теги
     tag_pattern = re.compile(r"<(/?)([a-zA-Z]+)(?:\s[^>]*)?>")
     open_tags = []
 
@@ -139,23 +139,23 @@ def truncate_html(text: str, max_length: int = 4096) -> str:
         elif not is_closing:
             open_tags.append(tag_name)
 
-    # Add closing tags in reverse order
+    # Добавляем закрывающие теги в обратном порядке
     closing_tags = "".join(f"</{tag}>" for tag in reversed(open_tags))
 
     return truncated + "..." + closing_tags
 
 
 def format_process_report(report: dict[str, Any]) -> str:
-    """Format processing report for Telegram HTML.
+    """Форматировать отчёт обработки для Telegram HTML.
 
-    The report from Claude is expected to be in HTML format.
-    We sanitize it to ensure only Telegram-safe tags are used.
+    Ожидается, что отчёт от Claude в формате HTML.
+    Мы очищаем его, чтобы использовались только теги, безопасные для Telegram.
 
     Args:
-        report: Processing report from ClaudeProcessor
+        report: Отчёт обработки от ClaudeProcessor
 
     Returns:
-        Formatted HTML message for Telegram
+        Форматированное HTML-сообщение для Telegram
     """
     if "error" in report:
         error_msg = html.escape(str(report["error"]))
@@ -164,37 +164,37 @@ def format_process_report(report: dict[str, Any]) -> str:
     if "report" in report:
         raw_report = report["report"]
 
-        # Sanitize HTML, keeping allowed tags
+        # Очищаем HTML, сохраняя разрешённые теги
         sanitized = sanitize_telegram_html(raw_report)
 
-        # Validate tag balance
+        # Проверяем баланс тегов
         if not validate_telegram_html(sanitized):
-            # Fall back to plain text if tags are broken
+            # Возвращаемся к простому тексту, если теги сломаны
             return html.escape(raw_report)
 
-        # Truncate if too long
+        # Обрезаем, если слишком длинное
         return truncate_html(sanitized, max_length=4096)
 
     return "✅ <b>Обработка завершена</b>"
 
 
 def format_error(error: str) -> str:
-    """Format error message for Telegram.
+    """Форматировать сообщение об ошибке для Telegram.
 
     Args:
-        error: Error message
+        error: Сообщение об ошибке
 
     Returns:
-        Formatted HTML error message
+        Форматированное HTML-сообщение об ошибке
     """
     return f"❌ <b>Ошибка:</b> {html.escape(error)}"
 
 
 def format_empty_daily() -> str:
-    """Format message for empty daily file.
+    """Форматировать сообщение для пустого ежедневного файла.
 
     Returns:
-        Formatted HTML message
+        Форматированное HTML-сообщение
     """
     return (
         "📭 <b>Нет записей для обработки</b>\n\n"

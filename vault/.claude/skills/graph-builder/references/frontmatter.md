@@ -1,106 +1,106 @@
-# Frontmatter Schema
+# Схема Frontmatter
 
-Standard YAML frontmatter for vault notes.
+Стандартный YAML frontmatter для заметок vault.
 
-## Basic Schema
+## Базовая схема
 
 ```yaml
 ---
-title: Note Title
+title: Название заметки
 created: YYYY-MM-DD
 modified: YYYY-MM-DD
-tags: [tag1, tag2]
-aliases: [alternate-name]
+tags: [тег1, тег2]
+aliases: [альтернативное-имя]
 ---
 ```
 
-## Extended Schema
+## Расширенная схема
 
 ```yaml
 ---
-title: Note Title
+title: Название заметки
 created: YYYY-MM-DD
 modified: YYYY-MM-DD
-tags: [tag1, tag2]
-aliases: [alternate-name]
+tags: [тег1, тег2]
+aliases: [альтернативное-имя]
 type: idea | reflection | learning | project | moc | daily
 domain: thoughts | goals | projects | daily
 status: draft | active | archived
 links:
-  - "[[Related Note]]"
-  - "[[Another Note]]"
+  - "[[Связанная заметка]]"
+  - "[[Другая заметка]]"
 ---
 ```
 
-## Field Definitions
+## Определения полей
 
-| Field | Type | Required | Description |
-|-------|------|----------|-------------|
-| title | string | Yes | Display title for the note |
-| created | date | Yes | Creation date (YYYY-MM-DD) |
-| modified | date | No | Last modification date |
-| tags | array | No | Categorization tags |
-| aliases | array | No | Alternative names for linking |
-| type | enum | No | Note type classification |
-| domain | enum | No | Primary domain |
-| status | enum | No | Note lifecycle status |
-| links | array | No | Explicit related notes |
+| Поле | Тип | Обязательно | Описание |
+|------|-----|-------------|----------|
+| title | string | Да | Отображаемое название заметки |
+| created | date | Да | Дата создания (YYYY-MM-DD) |
+| modified | date | Нет | Дата последнего изменения |
+| tags | array | Нет | Теги категоризации |
+| aliases | array | Нет | Альтернативные имена для ссылок |
+| type | enum | Нет | Классификация типа заметки |
+| domain | enum | Нет | Основной домен |
+| status | enum | Нет | Статус жизненного цикла заметки |
+| links | array | Нет | Явные связанные заметки |
 
-## Type Values
+## Значения типов
 
-- `idea` — Creative concept or innovation
-- `reflection` — Personal insight or lesson
-- `learning` — Knowledge from external source
-- `project` — Project documentation
-- `moc` — Map of Content index
-- `daily` — Daily journal entry
+- `idea` — Творческая концепция или инновация
+- `reflection` — Личный инсайт или урок
+- `learning` — Знание из внешнего источника
+- `project` — Документация проекта
+- `moc` — Индекс Карты содержания
+- `daily` — Дневная запись
 
-## Status Values
+## Значения статусов
 
-- `draft` — Work in progress
-- `active` — Current and maintained
-- `archived` — No longer active, kept for reference
+- `draft` — В работе
+- `active` — Актуальна и поддерживается
+- `archived` — Более не активна, сохранена для справки
 
-## Usage in Graph Analysis
+## Использование в анализе графа
 
-The graph analyzer uses frontmatter to:
+Анализатор графа использует frontmatter для:
 
-1. **Classify notes** by type and domain
-2. **Detect orphans** based on links field
-3. **Suggest connections** using tags and aliases
-4. **Track freshness** via modified date
+1. **Классификации заметок** по типу и домену
+2. **Обнаружения изолированных** на основе поля links
+3. **Предложения связей** используя теги и псевдонимы
+4. **Отслеживания актуальности** через дату modified
 
-## Example Notes
+## Примеры заметок
 
-### Thought Note
+### Заметка-мысль
 ```yaml
 ---
-title: API Design Principles
+title: Принципы проектирования API
 created: 2025-01-15
-tags: [development, architecture]
+tags: [разработка, архитектура]
 type: learning
 domain: thoughts
 ---
 ```
 
-### MOC Note
+### MOC-заметка
 ```yaml
 ---
-title: Development Index
+title: Индекс разработки
 created: 2024-06-01
 modified: 2025-01-20
-tags: [index, development]
+tags: [индекс, разработка]
 type: moc
-aliases: [Dev MOC, Development Map]
+aliases: [Dev MOC, Карта разработки]
 ---
 ```
 
-### Project Note
+### Заметка проекта
 ```yaml
 ---
-title: Project Alpha
+title: Проект Альфа
 created: 2025-01-01
-tags: [project, active]
+tags: [проект, активный]
 type: project
 status: active
 links:
